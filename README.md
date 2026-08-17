@@ -1,18 +1,17 @@
 # Deep Patel — Portfolio
 
-A premium "digital product engineer" portfolio built with **React + Vite + Tailwind CSS + Framer Motion**.
+A premium, editorial-style developer portfolio built with **React + Vite + Tailwind CSS + Framer Motion**.
 
 ## Features
 
-- Editorial "Software Lab" design system — charcoal / warm white / electric mint + violet
-- Hero with live **Engineering Snapshot** system map (React → Node/Express → MongoDB, Django → ML, Spring Boot → REST APIs)
-- Engineering Profile with animated "At a glance" stats and education timeline
-- Selected Builds — featured showcase + editorial rows, each with a full **case study modal** (Problem / Solution / Architecture / Features / What I built)
-- Interactive Technology Stack (grouped modules, no fake percentages)
-- Premium experience timeline and hackathon milestone cards
-- **Live GitHub section** — real data from the GitHub REST API: profile stats, an 8-week public activity heatmap, language breakdown and selected repositories
+- Editorial identity-card hero with status badge and opening-statement copy
+- About: concise professional story + "Career Snapshot" metrics + education timeline
+- **Selected Builds** — featured SkillSync AI showcase with abstract product mockup + editorial project rows, each with a full case study modal (Problem / Solution / Architecture / Features / What I Built / GitHub)
+- Typographic technology stack — a horizontal technology wall, no cards or percentages
+- Experience timeline and large typographic achievement milestones (Top 75 / Top 100 / 36 Hours)
+- **Live GitHub Developer Timeline** — one unified analytics panel computed from the GitHub API: year timeline (real activity years), contributions, current/longest streak, peak day, top month and first activity. No hardcoded numbers.
 - One-page ATS-friendly resume (`/resume.html`) — print-to-PDF via browser
-- Light/dark theme, scroll progress, subtle motion with `prefers-reduced-motion` support
+- Light/dark theme (persisted), subtle motion with `prefers-reduced-motion` support
 - Responsive, keyboard-accessible, SEO + Open Graph + JSON-LD structured data
 
 ## Getting started
@@ -34,8 +33,8 @@ npm run deploy   # builds and publishes to the gh-pages branch
 
 ```
 frontend/src/
- ├── components/   # Navbar, Footer, Modal, Reveal, SectionHeading, CustomCursor
- ├── sections/     # Hero, Profile, Projects, Stack, Experience, Achievements, GitHub, Resume, Contact
+ ├── components/   # Navbar, Footer, ProjectModal, Reveal, SectionHeading
+ ├── sections/     # Hero, About, Projects, Stack, Experience, Achievements, GitHub, Resume, Contact
  ├── data/         # site, projects, skills, experience, education, achievements
  ├── hooks/        # useTheme, useActiveSection, useCountUp
  └── App.jsx

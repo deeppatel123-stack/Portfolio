@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-paper text-carbon font-body antialiased transition-colors duration-300;
+  }
+
+  .dark body {
+    @apply bg-void text-ink;
+  }
+
+  ::selection {
+    @apply bg-signal text-void;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-void-line;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    @apply bg-void-line2;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-signal-dim;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .section-pad {
+    @apply py-20 sm:py-28;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-void-line bg-void-panel px-3 py-1 font-mono text-xs text-ink-muted transition-colors;
+  }
+
+  .dark .chip {
+    @apply border-void-line bg-void-panel text-ink-muted;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 font-semibold text-void transition-all hover:shadow-glow hover:brightness-110 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-lg border border-void-line px-5 py-2.5 font-semibold text-carbon transition-colors hover:border-signal-dim hover:text-signal-dim;
+  }
+
+  .dark .btn-ghost {
+    @apply border-void-line text-ink hover:border-signal hover:text-signal;
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-bold tracking-tight text-carbon sm:text-4xl;
+  }
+
+  .dark .section-title {
+    @apply text-ink;
+  }
+
+  .section-kicker {
+    @apply mb-3 inline-flex items-center gap-2 font-mono text-sm text-signal-dim;
+  }
+
+  .dark .section-kicker {
+    @apply text-signal;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-signal-dim via-electric to-signal-dim bg-clip-text text-transparent;
+  }
+
+  .watermark {
+    @apply pointer-events-none absolute -top-8 right-0 select-none font-display text-[100px] font-bold leading-none text-carbon/[0.05] sm:text-[130px] dark:text-ink/[0.05];
+  }
+
+  .card {
+    @apply rounded-xl border border-void-line bg-paper-panel shadow-panel transition-colors;
+  }
+
+  .dark .card {
+    @apply border-void-line bg-void-panel;
+  }
+
+  .terminal-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(139,146,160,0.4) transparent;
+  }
+}

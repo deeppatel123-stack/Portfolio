@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Deep Patel — Resume</title>
+    <meta
+      name="description"
+      content="Resume of Deep Patel — Computer Science Engineering student and full-stack developer (MERN, Django, Spring Boot, Python, Java, JavaScript)."
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --ink: #1a1a1a;
+        --muted: #383838;
+        --rule: #9a9a9a;
+      }
+
+      html {
+        background: #e8e8e8;
+      }
+
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        color: var(--ink);
+        font-size: 9pt;
+        line-height: 1.28;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .toolbar {
+        max-width: 210mm;
+        margin: 0 auto;
+        padding: 14px 12px;
+        font-size: 11px;
+        color: #555;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .toolbar a {
+        color: #1a5fb4;
+        text-decoration: none;
+      }
+
+      .toolbar a:hover {
+        text-decoration: underline;
+      }
+
+      .resume {
+        max-width: 210mm;
+        margin: 0 auto;
+        background: #fff;
+        padding: 16px 34px 16px 34px;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+      }
+
+      header {
+        text-align: center;
+        padding-bottom: 8px;
+        border-bottom: 2px solid var(--ink);
+      }
+
+      header h1 {
+        font-size: 20pt;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 3px;
+      }
+
+      .contact-line {
+        font-size: 8.5pt;
+        color: var(--muted);
+      }
+
+      .contact-line a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .contact-line a:hover {
+        text-decoration: underline;
+      }
+
+      .contact-line .sep {
+        margin: 0 5px;
+        color: #888;
+      }
+
+      section {
+        margin-top: 9px;
+      }
+
+      h2 {
+        font-size: 9.5pt;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        border-bottom: 1px solid var(--rule);
+        padding-bottom: 2px;
+        margin-bottom: 5px;
+      }
+
+      .summary {
+        text-align: justify;
+        color: var(--muted);
+      }
+
+      .entry {
+        margin-bottom: 6px;
+      }
+
+      .entry:last-child {
+        margin-bottom: 0;
+      }
+
+      .entry-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 10px;
+      }
+
+      .entry-title {
+        font-weight: 700;
+      }
+
+      .entry-sub {
+        font-weight: 400;
+        color: var(--muted);
+      }
+
+      .entry-date {
+        color: var(--muted);
+        white-space: nowrap;
+        font-weight: 400;
+      }
+
+      ul {
+        list-style: none;
+        margin-top: 2px;
+      }
+
+      li {
+        position: relative;
+        padding-left: 12px;
+        margin-bottom: 1px;
+        text-align: justify;
+        color: var(--muted);
+      }
+
+      li::before {
+        content: '•';
+        position: absolute;
+        left: 1px;
+        color: var(--ink);
+      }
+
+      .skill-line {
+        margin-bottom: 1px;
+      }
+
+      .skill-line strong {
+        color: var(--ink);
+      }
+
+      .skill-line span {
+        color: var(--muted);
+      }
+
+      .inline-head {
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .entry,
+      li {
+        page-break-inside: avoid;
+      }
+
+      @media print {
+        html {
+          background: #fff;
+        }
+
+        .toolbar {
+          display: none;
+        }
+
+        .resume {
+          max-width: none;
+          margin: 0;
+          box-shadow: none;
+        }
+
+        @page {
+          size: A4;
+          margin: 9mm 12mm;
+        }
+
+        a {
+          text-decoration: none;
+          color: inherit;
+        }
+      }
+
+      @media screen and (max-width: 640px) {
+        .resume {
+          padding: 20px 18px;
+        }
+
+        header h1 {
+          font-size: 17pt;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="resume">
+      <header>
+        <h1>Deep Patel</h1>
+        <div class="contact-line">
+          <a href="tel:+919664651516">9664651516</a>
+          <span class="sep">|</span>
+          <a href="mailto:pateldeep2037@gmail.com">pateldeep2037@gmail.com</a>
+          <span class="sep">|</span>
+          <span>Ahmedabad, Gujarat, India</span>
+          <br />
+          <a href="https://www.linkedin.com/in/deep-patel-80b1a9323/">linkedin.com/in/deep-patel-80b1a9323</a>
+          <span class="sep">|</span>
+          <a href="https://github.com/deeppatel123-stack">github.com/deeppatel123-stack</a>
+        </div>
+      </header>
+
+      <section>
+        <h2>Summary</h2>
+        <p class="summary">
+          Computer Science Engineering student pursuing a B.E. in CSE at L.J. Institute of
+          Engineering and Technology (LJIET), Ahmedabad, with a strong foundation in full-stack
+          and backend development. Practical experience building web applications with the MERN
+          stack, Django, and Java Spring Boot, and databases including MongoDB, MySQL, PostgreSQL,
+          and SQLite. Completed internships in JavaScript frontend and Java Spring Boot backend
+          development, working with REST APIs and database integration. Seeking software
+          development internship and full-time opportunities to build scalable, real-world
+          software solutions.
+        </p>
+      </section>
+
+      <section>
+        <h2>Education</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-title">
+              B.E. in Computer Science Engineering ·
+              <span class="entry-sub">L.J. Institute of Engineering and Technology (LJIET), Ahmedabad</span>
+            </div>
+            <div class="entry-date">Currently Pursuing · 5th Semester</div>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-title">
+              Diploma in Computer Engineering ·
+              <span class="entry-sub">Government Polytechnic Jamnagar</span>
+            </div>
+            <div class="entry-date">2022 – 2025 · CGPA 9.44/10</div>
+          </div>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-title">
+              Secondary School (10th Grade) ·
+              <span class="entry-sub">Shree Satya Sai Vidyalaya, Jamnagar</span>
+            </div>
+            <div class="entry-date">2022 · 86%</div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Technical Skills</h2>
+        <div class="skill-line"><strong>Programming Languages:</strong> <span>Python, Java, JavaScript</span></div>
+        <div class="skill-line"><strong>Frontend Development:</strong> <span>HTML, CSS, JavaScript, Bootstrap, React.js, Tailwind CSS, Streamlit</span></div>
+        <div class="skill-line"><strong>Backend Development:</strong> <span>Node.js, Express.js, Django, Spring Boot</span></div>
+        <div class="skill-line"><strong>Databases:</strong> <span>MongoDB, MySQL, PostgreSQL, SQLite</span></div>
+        <div class="skill-line"><strong>Tools &amp; Libraries:</strong> <span>BeautifulSoup, Requests, Git, GitHub, Figma, Canva</span></div>
+      </section>
+
+      <section>
+        <h2>Experience</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-title">
+              Java Spring Boot Intern ·
+              <span class="entry-sub">Just Digital Web</span>
+            </div>
+            <div class="entry-date">June 2024 – August 2024</div>
+          </div>
+          <ul>
+            <li>Completed a 6-week internship in Java Spring Boot, developing and managing RESTful APIs with backend logic.</li>
+            <li>Integrated backend services with databases, strengthening full-stack development skills.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-title">
+              JavaScript Intern ·
+              <span class="entry-sub">Exgloma</span>
+            </div>
+            <div class="entry-date">August 2023</div>
+          </div>
+          <ul>
+            <li>Completed a 2-week internship in JavaScript, applying DOM manipulation and interactive web development concepts.</li>
+            <li>Gained familiarity with MongoDB and practical web development workflows.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-title">SkillSync AI · <span class="entry-sub">MERN Stack, Django, Machine Learning</span></div>
+          </div>
+          <ul>
+            <li>Built a student opportunities management platform with role-based workflows for Students, Colleges, Companies, and Admin.</li>
+            <li>Implemented opportunity posting and application features; integrated Django and ML for intelligent recommendations.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-title">Rental Management System · <span class="entry-sub">MERN Stack</span></div>
+          </div>
+          <ul>
+            <li>Developed a full-stack rental management application with CRUD REST APIs using React.js, Node.js, Express.js, and MongoDB.</li>
+            <li>Designed MongoDB schemas for users, properties, and rentals with a responsive React frontend.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-title">CineWave · <span class="entry-sub">Python, Django, SQLite</span></div>
+          </div>
+          <ul>
+            <li>Built a dynamic movie web application with Django, implementing content management and user-facing interaction features.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-title">GearGuard · <span class="entry-sub">MERN Stack</span></div>
+          </div>
+          <ul>
+            <li>Developed, in a hackathon, a vehicle and equipment management platform with dashboards and maintenance workflows.</li>
+            <li>Built REST APIs for equipment tracking and user management with React, Node.js, Express.js, and MongoDB.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <div class="entry-title">DocClassifier · <span class="entry-sub">MERN Stack, Machine Learning</span></div>
+          </div>
+          <ul>
+            <li>Developed a machine-learning-enabled document classification system for automated categorization.</li>
+            <li>Integrated the ML backend with a MERN frontend through REST APIs and MongoDB storage.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Achievements</h2>
+        <ul>
+          <li>
+            <span class="inline-head">Hackovate LJU 2025</span> — 36-hour hackathon participant; built a full-stack application within a team.
+          </li>
+          <li>
+            <span class="inline-head">Autonomous Hack 2026</span> — Selected among the Top 100 teams of 2,000+ participants nationwide for the offline 24-hour hackathon.
+          </li>
+          <li>
+            <span class="inline-head">Odoo × KSV Hackathon 2026</span> — Selected among the Top 75 of 746 teams (2,500+ participants) nationwide for the offline 24-hour hackathon.
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="toolbar">
+      <a href="/">&larr; Back to portfolio</a>
+      <span>Tip: press Ctrl+P (or Cmd+P) and choose "Save as PDF" for a PDF copy.</span>
+    </div>
+  </body>
+</html>

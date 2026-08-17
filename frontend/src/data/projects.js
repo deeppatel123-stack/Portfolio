@@ -7,13 +7,12 @@ export const PROJECTS = [
     title: 'SkillSync AI',
     tagline: 'AI-powered student opportunities management platform.',
     description:
-      'A platform connecting students, colleges, companies and administrators for internships, jobs and hackathons — powered by the MERN stack with Django and machine learning services.',
+      'Student opportunities management platform connecting students, colleges, companies and administrators for internships, jobs and hackathons.',
     stack: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Django', 'Machine Learning'],
     features: [
-      'Role-based access for Students, Colleges, Companies and Admin',
+      'Role-based workflows for Students, Colleges, Companies and Admin',
       'Opportunity posting and application management',
-      'Django-based backend services',
-      'Machine learning powered recommendation / classification',
+      'Django + ML powered recommendation / classification',
       'Database-driven opportunity and user management'
     ],
     year: '2025',
@@ -76,42 +75,8 @@ export const PROJECTS = [
     }
   },
   {
-    id: 'cinewave',
-    index: '03',
-    title: 'CineWave',
-    tagline: 'Dynamic movie web application built with Django.',
-    description:
-      'A Django-based movie web application with content management, a dynamic interface and SQLite for data persistence.',
-    stack: ['Python', 'Django', 'SQLite'],
-    features: [
-      'Movie / content management',
-      'Django backend',
-      'SQLite database',
-      'Dynamic web interface'
-    ],
-    year: '2024',
-    highlight: false,
-    repoName: 'CineWave',
-    github: `${GITHUB}/CineWave`,
-    demo: null,
-    architecture: [
-      { label: 'Django', sub: 'Python backend' },
-      { label: 'SQLite', sub: 'persistence' },
-      { label: 'Web interface', sub: 'dynamic pages' }
-    ],
-    caseStudy: {
-      problem:
-        'Movie information and content scattered across static sources, with no simple way to manage and present it dynamically.',
-      solution:
-        'A Django application with a dynamic web interface and SQLite-backed content management.',
-      architecture: 'Django (Python) → SQLite database, serving a dynamic server-rendered interface.',
-      built:
-        'Django models and views for content management, SQLite persistence and a dynamic user-facing interface.'
-    }
-  },
-  {
     id: 'gearguard',
-    index: '04',
+    index: '03',
     title: 'GearGuard',
     tagline: 'Hackathon-built vehicle & equipment management platform.',
     description:
@@ -179,6 +144,40 @@ export const PROJECTS = [
         'React frontend → Node.js / Express backend → MongoDB, with an ML model exposed through an API for classification.',
       built:
         'API integration between the MERN application and the ML model, automated classification flow and database-backed document management.'
+    }
+  },
+  {
+    id: 'cinewave',
+    index: '05',
+    title: 'CineWave',
+    tagline: 'Dynamic movie web application built with Django.',
+    description:
+      'A Django-based movie web application with content management, a dynamic interface and SQLite for data persistence.',
+    stack: ['Python', 'Django', 'SQLite'],
+    features: [
+      'Movie / content management',
+      'Django backend',
+      'SQLite database',
+      'Dynamic web interface'
+    ],
+    year: '2024',
+    highlight: false,
+    repoName: 'CineWave',
+    github: `${GITHUB}/CineWave`,
+    demo: null,
+    architecture: [
+      { label: 'Django', sub: 'Python backend' },
+      { label: 'SQLite', sub: 'persistence' },
+      { label: 'Web interface', sub: 'dynamic pages' }
+    ],
+    caseStudy: {
+      problem:
+        'Movie information and content scattered across static sources, with no simple way to manage and present it dynamically.',
+      solution:
+        'A Django application with a dynamic web interface and SQLite-backed content management.',
+      architecture: 'Django (Python) → SQLite database, serving a dynamic server-rendered interface.',
+      built:
+        'Django models and views for content management, SQLite persistence and a dynamic user-facing interface.'
     }
   }
 ]

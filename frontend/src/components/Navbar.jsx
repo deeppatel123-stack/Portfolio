@@ -59,14 +59,12 @@ export default function Navbar({ theme, onToggleTheme }) {
         <nav className="container-x flex h-16 items-center justify-between" aria-label="Main">
           <button
             onClick={() => scrollTo('home')}
-            className="group flex items-center gap-2.5"
+            className="group"
             aria-label="Go to top"
           >
-            <span className="grid h-7 w-7 place-items-center rounded-md bg-mint font-mono text-[11px] font-bold text-surface transition-shadow group-hover:shadow-glow">
-              dp
-            </span>
-            <span className="font-display text-base font-bold tracking-tight text-carbon dark:text-ink">
-              deep<span className="text-mint-dim dark:text-mint">.</span>dev
+            <span className="font-display text-lg font-bold tracking-tight text-carbon transition-colors group-hover:text-mint-dim dark:text-ink dark:group-hover:text-mint">
+              deep<span className="text-mint-dim dark:text-mint">.</span>
+              <span className="font-medium text-carbon-muted dark:text-ink-muted">dev</span>
             </span>
           </button>
 
@@ -112,13 +110,9 @@ export default function Navbar({ theme, onToggleTheme }) {
       {open && (
         <div className="fixed inset-0 z-[60] flex flex-col bg-paper-panel dark:bg-surface-soft">
           <div className="container-x flex h-16 items-center justify-between">
-            <span className="flex items-center gap-2.5">
-              <span className="grid h-7 w-7 place-items-center rounded-md bg-mint font-mono text-[11px] font-bold text-surface">
-                dp
-              </span>
-              <span className="font-display text-base font-bold text-carbon dark:text-ink">
-                deep<span className="text-mint-dim dark:text-mint">.</span>dev
-              </span>
+            <span className="font-display text-lg font-bold tracking-tight text-carbon dark:text-ink">
+              deep<span className="text-mint-dim dark:text-mint">.</span>
+              <span className="font-medium text-carbon-muted dark:text-ink-muted">dev</span>
             </span>
             <button
               onClick={() => setOpen(false)}

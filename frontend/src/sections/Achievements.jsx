@@ -16,43 +16,48 @@ export default function Achievements() {
             label="Achievements"
             title={
               <>
-                Milestones worth <span className="text-gradient">mentioning.</span>
+                Milestones that <span className="text-gradient">mattered.</span>
               </>
             }
             sub="Selected from thousands of participants at national hackathons — and still shipping."
           />
         </Reveal>
 
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="border-t border-paper-line dark:border-surface-line">
           {ACHIEVEMENTS.map((a, i) => (
             <motion.article
               key={a.title}
-              initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
-              className="card group relative flex flex-col overflow-hidden p-6 transition-all hover:-translate-y-1 hover:shadow-lift sm:p-7"
+              className="group grid gap-6 border-b border-paper-line py-10 sm:py-12 lg:grid-cols-[240px_1fr_auto] lg:gap-12 dark:border-surface-line"
             >
-              <div
-                aria-hidden
-                className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-mint/10 blur-2xl transition-opacity group-hover:opacity-100"
-              />
-              <div className="flex items-start justify-between">
-                <span className="font-display text-4xl font-bold tracking-tight text-gradient sm:text-5xl">
+              <div className="flex items-center gap-5 lg:block">
+                <span className="font-display text-6xl font-bold tracking-tight text-gradient sm:text-7xl">
                   {a.highlight}
                 </span>
-                <Trophy size={18} className="text-mint-dim dark:text-mint" />
               </div>
 
-              <p className="mt-6 corner-label">
-                <span className="text-mint-dim dark:text-mint">{a.index}</span> / {a.title}
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-carbon-muted dark:text-ink-muted">
-                {a.description}
-              </p>
-              <p className="mt-4 border-t border-paper-line pt-4 font-mono text-[10px] uppercase tracking-widest text-ink-faint dark:border-surface-line">
-                {a.meta}
-              </p>
+              <div className="flex items-start gap-4">
+                <div>
+                  <p className="corner-label">
+                    <span className="text-mint-dim dark:text-mint">0{i + 1}</span> / {a.title}
+                  </p>
+                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-carbon-muted dark:text-ink-muted">
+                    {a.description}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start justify-between gap-6 lg:flex-col lg:items-end">
+                <span className="grid h-10 w-10 place-items-center rounded-full border border-paper-line text-mint-dim transition-all group-hover:border-mint-dim group-hover:bg-mint-soft dark:border-surface-line dark:text-mint dark:group-hover:border-mint dark:group-hover:bg-mint/10">
+                  <Trophy size={16} />
+                </span>
+                <p className="font-mono text-[10px] uppercase tracking-widest text-ink-faint">
+                  {a.meta}
+                </p>
+              </div>
             </motion.article>
           ))}
         </div>

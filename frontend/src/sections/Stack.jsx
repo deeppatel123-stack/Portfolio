@@ -1,8 +1,71 @@
+import { useMemo, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import {
+  SiPython,
+  SiOpenjdk,
+  SiJavascript,
+  SiReact,
+  SiHtml5,
+  SiCss,
+  SiBootstrap,
+  SiTailwindcss,
+  SiNodedotjs,
+  SiExpress,
+  SiDjango,
+  SiSpringboot,
+  SiMongodb,
+  SiMysql,
+  SiPostgresql,
+  SiSqlite,
+  SiGit,
+  SiGithub,
+  SiFigma,
+  SiStreamlit
+} from 'react-icons/si'
+import { Palette, Soup, Webhook } from 'lucide-react'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
-import { STACK_GROUPS } from '../data/skills'
+import { FILTERS, STACK_GROUPS } from '../data/skills'
+
+const ICON_MAP = {
+  SiPython,
+  SiOpenjdk,
+  SiJavascript,
+  SiReact,
+  SiHtml5,
+  SiCss,
+  SiBootstrap,
+  SiTailwindcss,
+  SiNodedotjs,
+  SiExpress,
+  SiDjango,
+  SiSpringboot,
+  SiMongodb,
+  SiMysql,
+  SiPostgresql,
+  SiSqlite,
+  SiGit,
+  SiGithub,
+  SiFigma,
+  SiStreamlit,
+  'lucide:Soup': Soup,
+  'lucide:Webhook': Webhook,
+  'lucide:Palette': Palette
+}
+
+function resolveIcon(key) {
+  return ICON_MAP[key] ?? Soup
+}
 
 export default function Stack() {
+  const reduceMotion = useReducedMotion()
+  const [filter, setFilter] = useState('all')
+
+  const groups = useMemo(
+    () => (filter === 'all' ? STACK_GROUPS : STACK_GROUPS.filter((g) => g.id === filter)),
+    [filter]
+  )
+
   return (
     <section id="skills" className="section-pad">
       <div className="container-x">
@@ -12,46 +75,108 @@ export default function Stack() {
             label="Technology Stack"
             title={
               <>
-                A stack built for <span className="text-gradient">building.</span>
+                A stack I <span className="text-gradient">build with.</span>
               </>
             }
-            sub="The languages, frameworks and tools I use across frontend, backend, databases and application development."
+            sub="Languages, frameworks, databases and tools I use to design, build and ship software."
           />
         </Reveal>
 
-        <div className="border-t border-paper-line dark:border-surface-line">
-          {STACK_GROUPS.map((group, gi) => (
-            <Reveal key={group.label} delay={gi * 0.05}>
-              <div className="group grid gap-2 border-b border-paper-line py-7 transition-colors sm:grid-cols-[220px_1fr] sm:gap-10 sm:py-9 dark:border-surface-line">
-                <div className="flex items-baseline gap-3">
-                  <span className="font-mono text-[11px] text-ink-faint">0{gi + 1}</span>
-                  <h3 className="font-display text-lg font-bold uppercase tracking-[0.14em] text-carbon dark:text-ink">
-                    {group.label}
-                  </h3>
-                </div>
-                <div className="flex flex-wrap items-baseline gap-x-5 gap-y-2">
-                  {group.items.map((item, ii) => (
-                    <span key={item} className="group/tech flex items-baseline gap-5">
-                      <span
-                        className={`font-display text-xl font-semibold tracking-tight transition-colors sm:text-2xl ${
-                          ii === 0
-                            ? 'text-carbon dark:text-ink'
-                            : 'text-carbon-muted dark:text-ink-muted'
-                        } group-hover/tech:text-mint-dim dark:group-hover/tech:text-mint`}
-                      >
-                        {item}
-                      </span>
-                      {ii < group.items.length - 1 && (
-                        <span aria-hidden className="text-sm text-ink-faint">
-                          ·
-                        </span>
-                      )}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
-          ))}
+        <Reveal delay={0.06}>
+          <div className="mb-10 flex flex-wrap gap-2" role="group" aria-label="Filter technologies">
+            {FILTERS.map((f) => (
+              <button
+                key={f.id}
+                onClick={() => setFilter(f.id)}
+                aria-pressed={filter === f.id}
+                className={`rounded-full border px-4 py-1.5 font-mono text-xs transition-all ${
+                  filter === f.id
+                    ? 'border-mint-dim bg-mint-soft text-mint-dim dark:border-mint dark:bg-mint/10 dark:text-mint'
+                    : 'border-paper-line text-carbon-muted hover:border-mint-dim/50 hover:text-mint-dim dark:border-surface-line dark:text-ink-muted dark:hover:border-mint/50 dark:hover:text-mint'
+                }`}
+              >
+                {f.label}
+              </button>
+            ))}
+          </div>
+        </Reveal>
+
+        <div className="relative">
+          <p
+            aria-hidden
+            className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap font-display text-[11vw] font-bold leading-none tracking-tighter text-carbon/[0.045] lg:text-[9rem] dark:text-ink/[0.05]"
+          >
+            FULL STACK
+          </p>
+
+          <div className="relative space-y-8 sm:space-y-10">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={filter}
+                initial={reduceMotion ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={reduceMotion ? undefined : { opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                className="space-y-8 sm:space-y-10"
+              >
+                {groups.map((group, gi) => (
+                  <div key={group.id} className="grid gap-3 sm:grid-cols-[210px_1fr] sm:gap-8">
+                    <div className="flex items-center gap-3 sm:flex-col sm:items-start sm:gap-1.5">
+                      <span className="font-mono text-[10px] text-ink-faint">0{gi + 1}</span>
+                      <h3 className="font-display text-sm font-bold uppercase tracking-[0.18em] text-carbon dark:text-ink">
+                        {group.label}
+                      </h3>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-paper-line pt-5 sm:border-t-0 sm:pt-0 dark:border-surface-line">
+                      <AnimatePresence initial={false}>
+                        {group.items.map((item, ii) => {
+                          const Icon = resolveIcon(item.icon)
+                          return (
+                            <motion.div
+                              key={item.name}
+                              layout
+                              initial={reduceMotion ? false : { opacity: 0, y: 10, scale: 0.96 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              exit={reduceMotion ? undefined : { opacity: 0, scale: 0.96 }}
+                              transition={{ duration: 0.3, delay: ii * 0.04 }}
+                              className="group/tech relative"
+                            >
+                              <div
+                                aria-hidden
+                                className="pointer-events-none absolute -top-11 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-lg border border-paper-line bg-paper-panel px-3 py-1.5 text-center opacity-0 shadow-panel transition-opacity duration-200 group-hover/tech:opacity-100 dark:border-surface-line dark:bg-surface-panel2"
+                              >
+                                <p className="font-mono text-[10px] font-semibold text-mint-dim dark:text-mint">
+                                  {item.name}
+                                </p>
+                                <p className="mt-0.5 font-mono text-[9px] text-carbon-muted dark:text-ink-muted">
+                                  {item.desc}
+                                </p>
+                              </div>
+
+                              <div className="relative flex cursor-default items-center gap-2.5 py-2">
+                                <span
+                                  aria-hidden
+                                  className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gradient-to-r from-mint-dim to-violet transition-transform duration-300 group-hover/tech:scale-x-100 dark:from-mint dark:to-violet"
+                                />
+                                <Icon
+                                  size={20}
+                                  className="text-carbon-muted transition-all duration-200 group-hover/tech:scale-110 group-hover/tech:text-mint-dim group-hover/tech:drop-shadow-[0_0_10px_rgba(47,224,184,0.4)] dark:text-ink-muted dark:group-hover/tech:text-mint"
+                                />
+                                <span className="font-display text-sm font-semibold tracking-tight text-carbon-muted transition-colors duration-200 group-hover/tech:text-carbon dark:text-ink-muted dark:group-hover/tech:text-ink">
+                                  {item.name}
+                                </span>
+                              </div>
+                            </motion.div>
+                          )
+                        })}
+                      </AnimatePresence>
+                    </div>
+                  </div>
+                ))}
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>

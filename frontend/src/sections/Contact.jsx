@@ -61,36 +61,37 @@ export default function Contact() {
 
         <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-14">
           <Reveal delay={0.08}>
-            <div className="space-y-3">
-              {CHANNELS.map(({ icon: Icon, label, value, href }) =>
-                href ? (
+            <div className="border-y border-paper-line dark:border-surface-line">
+              {CHANNELS.map(({ icon: Icon, label, value, href }) => {
+                const inner = (
+                  <>
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-paper-line text-mint-dim transition-colors group-hover:border-mint-dim group-hover:bg-mint-soft dark:border-surface-line dark:text-mint dark:group-hover:border-mint dark:group-hover:bg-mint/10">
+                      <Icon size={15} />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="corner-label">{label}</p>
+                      <p className="truncate font-mono text-sm font-semibold text-carbon dark:text-ink">
+                        {value}
+                      </p>
+                    </div>
+                  </>
+                )
+                return href ? (
                   <a
                     key={label}
                     href={href}
                     target={href.startsWith('http') ? '_blank' : undefined}
                     rel={href.startsWith('http') ? 'noreferrer' : undefined}
-                    className="card group flex items-center gap-4 p-4 transition-all hover:-translate-y-0.5 hover:shadow-lift"
+                    className="group flex items-center gap-4 border-b border-paper-line py-4 last:border-b-0 last:pb-0 transition-colors hover:text-mint-dim dark:border-surface-line dark:hover:text-mint"
                   >
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-mint-soft text-mint-dim transition-colors group-hover:bg-mint group-hover:text-surface dark:text-mint">
-                      <Icon size={17} />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="corner-label">{label}</p>
-                      <p className="truncate text-sm font-semibold text-carbon dark:text-ink">{value}</p>
-                    </div>
+                    {inner}
                   </a>
                 ) : (
-                  <div key={label} className="card flex items-center gap-4 p-4">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-mint-soft text-mint-dim dark:text-mint">
-                      <Icon size={17} />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="corner-label">{label}</p>
-                      <p className="truncate text-sm font-semibold text-carbon dark:text-ink">{value}</p>
-                    </div>
+                  <div key={label} className="flex items-center gap-4 border-b border-paper-line py-4 last:border-b-0 last:pb-0 dark:border-surface-line">
+                    {inner}
                   </div>
                 )
-              )}
+              })}
             </div>
           </Reveal>
 

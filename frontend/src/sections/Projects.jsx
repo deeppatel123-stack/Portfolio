@@ -133,7 +133,7 @@ function FeaturedProject({ project, onOpen }) {
 
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <button onClick={onOpen} className="btn-primary">
-              View Case Study
+              Case Study
               <ArrowUpRight size={15} />
             </button>
             <a href={project.github} target="_blank" rel="noreferrer" className="btn-outline">
@@ -160,7 +160,9 @@ function EditorialRow({ project, onOpen, index }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.5, delay: index * 0.05 }}
-      className="group grid gap-6 border-t border-paper-line py-10 lg:grid-cols-[72px_1fr_auto] lg:gap-10 dark:border-surface-line"
+      className={`group grid gap-6 border-t border-paper-line py-10 lg:grid-cols-[72px_1fr_auto] lg:gap-10 ${
+        index % 2 === 1 ? 'lg:pl-24' : ''
+      } dark:border-surface-line`}
     >
       <span className="hidden font-display text-3xl font-bold text-mint-dim/30 transition-colors group-hover:text-mint-dim dark:text-mint/25 dark:group-hover:text-mint lg:block">
         {project.index}
@@ -224,10 +226,10 @@ export default function Projects() {
             label="Selected Builds"
             title={
               <>
-                Things I've built — <span className="text-gradient">properly.</span>
+                Selected work, built <span className="text-gradient">end-to-end.</span>
               </>
             }
-            sub="Real applications, practical systems and machine-learning experiments built end-to-end."
+            sub="Full-stack platforms, machine-learning systems and practical applications built from idea to implementation."
           />
         </Reveal>
 

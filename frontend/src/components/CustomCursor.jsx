@@ -7,6 +7,7 @@ export default function CustomCursor() {
 
   useEffect(() => {
     if (!window.matchMedia('(pointer: fine)').matches) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     setEnabled(true)
 
     const onMove = (e) => setPos({ x: e.clientX, y: e.clientY })
@@ -27,18 +28,19 @@ export default function CustomCursor() {
   if (!enabled) return null
 
   return (
-    <>
-      <div
-        aria-hidden
-        className="pointer-events-none fixed z-[100] rounded-full border border-signal-dim dark:border-signal transition-[width,height] duration-150"
-        style={{
-          left: pos.x,
-          top: pos.y,
-          width: hovering ? 40 : 20,
-          height: hovering ? 40 : 20,
-          transform: 'translate(-50%, -50%)'
-        }}
-      />
-    </>
+    <div
+      aria-hidden
+      className="pointer-events-none fixed z-[100] rounded-full transition-all duration-150"
+      style={{
+        left: pos.x,
+        top: pos.y,
+        width: hovering ? 36 : 16,
+        height: hovering ? 36 : 16,
+        transform: 'translate(-50%, -50%)',
+        border: '1px solid rgba(47,224,184,0.55)',
+        boxShadow: hovering ? '0 0 24px -2px rgba(47,224,184,0.35)' : 'none',
+        opacity: 0.8
+      }}
+    />
   )
 }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Menu, Moon, Sun, X } from 'lucide-react'
+import { FileText, Menu, Moon, Sun, X } from 'lucide-react'
 import { SECTION_IDS, useActiveSection } from '../hooks/useActiveSection'
+import { SITE } from '../data/site'
 
 const NAV_LINKS = [
   { id: 'about', label: 'About' },
@@ -46,21 +47,27 @@ export default function Navbar({ theme, onToggleTheme }) {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all ${
           scrolled
-            ? 'border-b border-void-line bg-paper-panel/85 backdrop-blur-md'
+            ? 'border-b border-paper-line bg-paper-panel/85 backdrop-blur-md dark:border-surface-line dark:bg-surface-soft/85'
             : 'bg-transparent'
         }`}
       >
         <div
           aria-hidden
-          className="absolute inset-x-0 top-0 h-[2px] origin-left bg-gradient-to-r from-signal-dim via-signal to-electric"
+          className="absolute inset-x-0 top-0 h-[2px] origin-left bg-gradient-to-r from-mint-dim via-mint to-violet"
           style={{ transform: `scaleX(${progress})` }}
         />
-        <nav className="container-x flex h-16 items-center justify-between">
+        <nav className="container-x flex h-16 items-center justify-between" aria-label="Main">
           <button
             onClick={() => scrollTo('home')}
-            className="font-mono text-sm font-bold tracking-tight text-carbon dark:text-ink"
+            className="group flex items-center gap-2.5"
+            aria-label="Go to top"
           >
-            <span className="text-signal-dim dark:text-signal">~</span> deep<span className="text-signal-dim dark:text-signal">@</span>dev
+            <span className="grid h-7 w-7 place-items-center rounded-md bg-mint font-mono text-[11px] font-bold text-surface transition-shadow group-hover:shadow-glow">
+              dp
+            </span>
+            <span className="font-display text-base font-bold tracking-tight text-carbon dark:text-ink">
+              deep<span className="text-mint-dim dark:text-mint">.</span>dev
+            </span>
           </button>
 
           <div className="hidden items-center gap-1 md:flex">
@@ -70,8 +77,8 @@ export default function Navbar({ theme, onToggleTheme }) {
                 onClick={() => scrollTo(link.id)}
                 className={`rounded-md px-3 py-1.5 text-sm transition-colors ${
                   active === link.id
-                    ? 'bg-signal-soft text-signal-dim dark:text-signal'
-                    : 'text-ink-muted hover:text-carbon dark:hover:text-ink'
+                    ? 'bg-mint-soft font-semibold text-mint-dim dark:text-mint'
+                    : 'text-carbon-muted hover:text-carbon dark:text-ink-muted dark:hover:text-ink'
                 }`}
               >
                 {link.label}
@@ -80,17 +87,21 @@ export default function Navbar({ theme, onToggleTheme }) {
           </div>
 
           <div className="flex items-center gap-2">
+            <a href={SITE.resume} target="_blank" rel="noreferrer" className="btn-outline hidden px-3.5 py-1.5 text-xs lg:inline-flex">
+              <FileText size={14} />
+              Resume
+            </a>
             <button
               onClick={onToggleTheme}
-              aria-label="Toggle theme"
-              className="rounded-md border border-void-line p-2 text-ink-muted transition-colors hover:text-carbon dark:hover:text-ink"
+              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              className="rounded-lg border border-paper-line p-2 text-carbon-muted transition-colors hover:border-mint-dim hover:text-mint-dim dark:border-surface-line dark:text-ink-muted dark:hover:border-mint dark:hover:text-mint"
             >
               {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
             </button>
             <button
               onClick={() => setOpen(true)}
               aria-label="Open menu"
-              className="rounded-md border border-void-line p-2 text-ink-muted transition-colors hover:text-carbon dark:hover:text-ink md:hidden"
+              className="rounded-lg border border-paper-line p-2 text-carbon-muted transition-colors hover:border-mint-dim hover:text-mint-dim md:hidden dark:border-surface-line dark:text-ink-muted dark:hover:border-mint dark:hover:text-mint"
             >
               <Menu size={16} />
             </button>
@@ -99,32 +110,47 @@ export default function Navbar({ theme, onToggleTheme }) {
       </header>
 
       {open && (
-        <div className="fixed inset-0 z-[60] flex flex-col bg-paper-panel dark:bg-void-soft">
+        <div className="fixed inset-0 z-[60] flex flex-col bg-paper-panel dark:bg-surface-soft">
           <div className="container-x flex h-16 items-center justify-between">
-            <span className="font-mono text-sm font-bold text-carbon dark:text-ink">
-              <span className="text-signal-dim dark:text-signal">~</span> deep
+            <span className="flex items-center gap-2.5">
+              <span className="grid h-7 w-7 place-items-center rounded-md bg-mint font-mono text-[11px] font-bold text-surface">
+                dp
+              </span>
+              <span className="font-display text-base font-bold text-carbon dark:text-ink">
+                deep<span className="text-mint-dim dark:text-mint">.</span>dev
+              </span>
             </span>
             <button
               onClick={() => setOpen(false)}
               aria-label="Close menu"
-              className="rounded-md border border-void-line p-2 text-ink-muted"
+              className="rounded-lg border border-paper-line p-2 text-carbon-muted dark:border-surface-line dark:text-ink-muted"
             >
               <X size={16} />
             </button>
           </div>
-          <div className="container-x flex flex-1 flex-col justify-center gap-2 pb-16">
+          <nav className="container-x flex flex-1 flex-col justify-center gap-1 pb-16" aria-label="Mobile">
             {SECTION_IDS.filter((id) => id !== 'home').map((id) => (
               <button
                 key={id}
                 onClick={() => scrollTo(id)}
-                className={`text-left font-display text-3xl font-bold capitalize transition-colors ${
-                  active === id ? 'text-signal-dim dark:text-signal' : 'text-carbon dark:text-ink'
+                className={`flex items-center justify-between rounded-lg px-4 py-4 text-left font-display text-2xl font-bold capitalize transition-colors ${
+                  active === id ? 'bg-mint-soft text-mint-dim dark:text-mint' : 'text-carbon dark:text-ink'
                 }`}
               >
                 {id}
+                <span className="font-mono text-xs text-ink-faint">0{SECTION_IDS.indexOf(id)}</span>
               </button>
             ))}
-          </div>
+            <a
+              href={SITE.resume}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-6 btn-primary w-full"
+            >
+              <FileText size={16} />
+              View Resume
+            </a>
+          </nav>
         </div>
       )}
     </>

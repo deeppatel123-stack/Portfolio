@@ -5,19 +5,23 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
-    @apply bg-paper text-carbon font-body antialiased transition-colors duration-300;
+    @apply bg-paper font-body text-carbon antialiased transition-colors duration-300;
   }
 
   .dark body {
-    @apply bg-void text-ink;
+    @apply bg-surface text-ink;
   }
 
   ::selection {
-    @apply bg-signal text-void;
+    @apply bg-mint text-surface;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-mint-dim dark:outline-mint;
   }
 
   ::-webkit-scrollbar {
@@ -30,15 +34,11 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    @apply rounded-full bg-void-line;
-  }
-
-  .dark ::-webkit-scrollbar-thumb {
-    @apply bg-void-line2;
+    @apply rounded-full bg-surface-line2 dark:bg-surface-line;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    @apply bg-signal-dim;
+    @apply bg-mint-dim dark:bg-mint;
   }
 }
 
@@ -51,60 +51,44 @@
     @apply py-20 sm:py-28;
   }
 
-  .chip {
-    @apply inline-flex items-center gap-2 rounded-full border border-void-line bg-void-panel px-3 py-1 font-mono text-xs text-ink-muted transition-colors;
+  .kicker {
+    @apply flex items-center gap-3 font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-ink-faint;
   }
 
-  .dark .chip {
-    @apply border-void-line bg-void-panel text-ink-muted;
+  .kicker::after {
+    content: '';
+    @apply h-px w-10 bg-surface-line2 dark:bg-surface-line;
   }
 
   .btn-primary {
-    @apply inline-flex items-center gap-2 rounded-lg bg-signal px-5 py-2.5 font-semibold text-void transition-all hover:shadow-glow hover:brightness-110 active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-mint px-5 py-2.5 text-sm font-semibold text-surface transition-all hover:shadow-glow hover:brightness-110 active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-surface-line2 bg-transparent px-5 py-2.5 text-sm font-semibold text-carbon transition-colors hover:border-mint-dim hover:text-mint-dim dark:border-surface-line dark:text-ink dark:hover:border-mint dark:hover:text-mint;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center gap-2 rounded-lg border border-void-line px-5 py-2.5 font-semibold text-carbon transition-colors hover:border-signal-dim hover:text-signal-dim;
+    @apply inline-flex items-center justify-center gap-2 text-sm font-semibold text-carbon-muted transition-colors hover:text-mint-dim dark:text-ink-muted dark:hover:text-mint;
   }
 
-  .dark .btn-ghost {
-    @apply border-void-line text-ink hover:border-signal hover:text-signal;
-  }
-
-  .section-title {
-    @apply font-display text-3xl font-bold tracking-tight text-carbon sm:text-4xl;
-  }
-
-  .dark .section-title {
-    @apply text-ink;
-  }
-
-  .section-kicker {
-    @apply mb-3 inline-flex items-center gap-2 font-mono text-sm text-signal-dim;
-  }
-
-  .dark .section-kicker {
-    @apply text-signal;
+  .pill {
+    @apply inline-flex items-center gap-1.5 rounded-md border border-surface-line2 px-2.5 py-1 font-mono text-[11px] text-ink-muted transition-all hover:-translate-y-0.5 hover:border-mint-dim hover:text-mint-dim dark:border-surface-line dark:hover:border-mint dark:hover:text-mint;
   }
 
   .text-gradient {
-    @apply bg-gradient-to-r from-signal-dim via-electric to-signal-dim bg-clip-text text-transparent;
-  }
-
-  .watermark {
-    @apply pointer-events-none absolute -top-8 right-0 select-none font-display text-[100px] font-bold leading-none text-carbon/[0.05] sm:text-[130px] dark:text-ink/[0.05];
+    @apply bg-gradient-to-r from-mint-dim via-mint to-violet bg-clip-text text-transparent;
   }
 
   .card {
-    @apply rounded-xl border border-void-line bg-paper-panel shadow-panel transition-colors;
+    @apply rounded-xl border border-surface-line2 bg-paper-panel shadow-panel transition-colors dark:border-surface-line dark:bg-surface-panel;
   }
 
-  .dark .card {
-    @apply border-void-line bg-void-panel;
+  .corner-label {
+    @apply font-mono text-[10px] font-medium uppercase tracking-[0.22em] text-ink-faint;
   }
 
-  .terminal-scroll {
-    scrollbar-width: thin;
-    scrollbar-color: rgba(139,146,160,0.4) transparent;
+  .stat-value {
+    @apply font-display text-3xl font-bold tracking-tight text-carbon dark:text-ink sm:text-4xl;
   }
 }

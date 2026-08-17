@@ -16,9 +16,10 @@
       }
 
       :root {
-        --ink: #1a1a1a;
-        --muted: #383838;
+        --ink: #15171a;
+        --muted: #3c4046;
         --rule: #9a9a9a;
+        --accent: #0e9f85;
       }
 
       html {
@@ -74,7 +75,16 @@
         font-weight: 700;
         letter-spacing: 1px;
         text-transform: uppercase;
-        margin-bottom: 3px;
+        margin-bottom: 2px;
+      }
+
+      header .role {
+        font-size: 10pt;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 4px;
       }
 
       .contact-line {
@@ -228,6 +238,7 @@
     <div class="resume">
       <header>
         <h1>Deep Patel</h1>
+        <div class="role">Software / Full Stack Developer</div>
         <div class="contact-line">
           <a href="tel:+919664651516">9664651516</a>
           <span class="sep">|</span>
@@ -390,8 +401,18 @@
     </div>
 
     <div class="toolbar">
-      <a href="/">&larr; Back to portfolio</a>
+      <a href="./">&larr; Back to portfolio</a>
       <span>Tip: press Ctrl+P (or Cmd+P) and choose "Save as PDF" for a PDF copy.</span>
     </div>
+
+    <script>
+      if (new URLSearchParams(window.location.search).get('print') === '1') {
+        window.addEventListener('load', function () {
+          setTimeout(function () {
+            window.print()
+          }, 350)
+        })
+      }
+    </script>
   </body>
 </html>

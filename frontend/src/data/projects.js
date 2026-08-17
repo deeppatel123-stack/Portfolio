@@ -111,7 +111,7 @@ export const PROJECTS = [
   },
   {
     id: 'docclassifier',
-    index: '05',
+    index: '04',
     title: 'DocClassifier',
     tagline: 'Machine-learning-enabled document classification.',
     description:

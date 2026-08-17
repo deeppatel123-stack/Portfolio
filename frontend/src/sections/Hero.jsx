@@ -3,12 +3,12 @@ import { ArrowUpRight, FileText, Send } from 'lucide-react'
 import { SITE } from '../data/site'
 
 const FRAGMENTS = [
-  { text: 'REACT', x: '4%', y: '16%', size: 'text-2xl', accent: false, delay: 0 },
-  { text: 'DJANGO', x: '82%', y: '22%', size: 'text-xl', accent: true, delay: 1.2 },
-  { text: 'NODE', x: '72%', y: '68%', size: 'text-2xl', accent: false, delay: 2.1 },
-  { text: 'MONGODB', x: '8%', y: '74%', size: 'text-lg', accent: false, delay: 3 },
-  { text: 'SPRING', x: '88%', y: '48%', size: 'text-lg', accent: false, delay: 1.8 },
-  { text: 'ML', x: '16%', y: '44%', size: 'text-xl', accent: true, delay: 2.6 }
+  { text: 'REACT', x: '4%', y: '14%', size: 'text-2xl', accent: false, delay: 0 },
+  { text: 'DJANGO', x: '84%', y: '20%', size: 'text-xl', accent: true, delay: 1.2 },
+  { text: 'NODE.JS', x: '76%', y: '70%', size: 'text-xl', accent: false, delay: 2.1 },
+  { text: 'MONGODB', x: '6%', y: '76%', size: 'text-lg', accent: false, delay: 3 },
+  { text: 'SPRING BOOT', x: '88%', y: '48%', size: 'text-lg', accent: false, delay: 1.8 },
+  { text: 'ML', x: '14%', y: '46%', size: 'text-xl', accent: true, delay: 2.6 }
 ]
 
 export default function Hero() {
@@ -44,8 +44,8 @@ export default function Hero() {
           <motion.span
             className={`inline-block ${f.size} ${
               f.accent
-                ? 'text-mint-dim/15 dark:text-mint/15'
-                : 'text-carbon/[0.07] dark:text-ink/[0.08]'
+                ? 'text-mint-dim/10 dark:text-mint/10'
+                : 'text-carbon/[0.05] dark:text-ink/[0.06]'
             }`}
             animate={
               reduceMotion
@@ -88,15 +88,26 @@ export default function Hero() {
             <span className="text-mint-dim dark:text-mint">Spring Boot</span> · Machine Learning
           </motion.p>
 
+          <motion.div {...fade(0.27)} className="mt-7">
+            <p className="inline-flex items-center gap-2.5 rounded-full border border-mint-dim/30 bg-mint-soft px-4 py-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-carbon dark:border-mint/25 dark:bg-mint/[0.07] dark:text-ink">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mint opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-mint" />
+              </span>
+              <span className="text-mint-dim dark:text-mint">Open&nbsp;to</span>
+              software internships &amp; full-time roles
+            </p>
+          </motion.div>
+
           <motion.p
-            {...fade(0.28)}
+            {...fade(0.33)}
             className="mt-7 max-w-2xl leading-relaxed text-carbon-muted dark:text-ink-muted"
           >
             Computer Science Engineering student focused on building full-stack applications,
             REST APIs, database-driven systems and intelligent software solutions.
           </motion.p>
 
-          <motion.div {...fade(0.36)} className="mt-9 flex flex-wrap items-center gap-3">
+          <motion.div {...fade(0.42)} className="mt-9 flex flex-wrap items-center gap-3">
             <a href="#projects" className="btn-primary">
               View Projects
               <ArrowUpRight size={16} />
@@ -111,19 +122,8 @@ export default function Hero() {
             </a>
           </motion.div>
 
-          <motion.p
-            {...fade(0.42)}
-            className="mt-10 inline-flex items-center gap-2.5 font-mono text-xs text-carbon-muted dark:text-ink-muted"
-          >
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mint opacity-60" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-mint" />
-            </span>
-            Open to software internships &amp; full-time roles
-          </motion.p>
-
           <motion.div
-            {...fade(0.5)}
+            {...fade(0.52)}
             className="mt-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-paper-line pt-6 font-mono text-xs text-ink-faint dark:border-surface-line"
           >
             <span>Ahmedabad, Gujarat</span>

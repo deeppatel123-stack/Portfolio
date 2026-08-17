@@ -90,13 +90,16 @@ function FeaturedProject({ project, onOpen }) {
           className="pointer-events-none absolute -left-24 -top-24 h-64 w-64 rounded-full bg-mint/10 blur-3xl"
         />
         <div className="relative order-2 lg:order-1">
-          <div className="flex items-center gap-4">
-            <span className="font-display text-5xl font-bold leading-none text-mint-dim/30 dark:text-mint/25">
-              {project.index}
-            </span>
-            <span className="pill border-mint/40 text-mint-dim dark:border-mint/30 dark:text-mint">
-              featured build
-            </span>
+          <div className="flex items-center justify-between gap-4">
+            <div className="flex items-center gap-4">
+              <span className="font-display text-5xl font-bold leading-none text-mint-dim/30 dark:text-mint/25">
+                {project.index}
+              </span>
+              <span className="pill border-mint/40 text-mint-dim dark:border-mint/30 dark:text-mint">
+                featured build
+              </span>
+            </div>
+            <span className="corner-label">{project.year}</span>
           </div>
 
           <h3 className="mt-6 font-display text-3xl font-bold tracking-tight text-carbon sm:text-4xl dark:text-ink">

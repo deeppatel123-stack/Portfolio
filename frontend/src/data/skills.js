@@ -1,46 +1,22 @@
-export const SKILL_GROUPS = [
+export const STACK_GROUPS = [
   {
-    title: 'Languages',
-    icon: 'code',
+    label: 'Programming',
     items: ['Python', 'Java', 'JavaScript']
   },
   {
-    title: 'Frontend',
-    icon: 'layout',
-    items: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'React.js', 'Tailwind CSS', 'Streamlit']
+    label: 'Frontend',
+    items: ['HTML', 'CSS', 'React.js', 'Bootstrap', 'Tailwind CSS', 'Streamlit']
   },
   {
-    title: 'Backend',
-    icon: 'server',
+    label: 'Backend',
     items: ['Node.js', 'Express.js', 'Django', 'Spring Boot']
   },
   {
-    title: 'Databases',
-    icon: 'database',
+    label: 'Databases',
     items: ['MongoDB', 'MySQL', 'PostgreSQL', 'SQLite']
   },
   {
-    title: 'Tools & Libraries',
-    icon: 'wrench',
+    label: 'Tools & Libraries',
     items: ['BeautifulSoup', 'Requests', 'Git', 'GitHub', 'Figma', 'Canva']
   }
-]
-
-export const MARQUEE_SKILLS = [
-  'Python',
-  'Java',
-  'JavaScript',
-  'React.js',
-  'Tailwind CSS',
-  'Node.js',
-  'Express.js',
-  'Django',
-  'Spring Boot',
-  'MongoDB',
-  'MySQL',
-  'PostgreSQL',
-  'SQLite',
-  'REST APIs',
-  'Git',
-  'GitHub'
 ]

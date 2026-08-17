@@ -1,9 +1,8 @@
 import { useTheme } from './hooks/useTheme'
 import Navbar from './components/Navbar'
-import CustomCursor from './components/CustomCursor'
 import Footer from './components/Footer'
 import Hero from './sections/Hero'
-import Profile from './sections/Profile'
+import About from './sections/About'
 import Projects from './sections/Projects'
 import Stack from './sections/Stack'
 import Experience from './sections/Experience'
@@ -17,11 +16,10 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-paper font-body text-carbon transition-colors duration-300 dark:bg-surface dark:text-ink">
-      <CustomCursor />
       <Navbar theme={theme} onToggleTheme={toggle} />
       <main>
         <Hero />
-        <Profile />
+        <About />
         <Projects />
         <Stack />
         <Experience />

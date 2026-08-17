@@ -48,14 +48,14 @@ export default function Contact() {
       <div className="container-x">
         <Reveal>
           <SectionHeading
-            index="08"
+            index="06"
             label="Contact"
             title={
               <>
-                Let's build something <span className="text-gradient">useful.</span>
+                Let's build <span className="text-gradient">something.</span>
               </>
             }
-            sub="Have a project, internship opportunity, or collaboration in mind? I'm always open to meaningful software engineering opportunities."
+            sub="Have a project, internship opportunity or collaboration in mind? Let's connect."
           />
         </Reveal>
 

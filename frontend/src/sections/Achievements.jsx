@@ -16,7 +16,7 @@ export default function Achievements() {
             label="Achievements"
             title={
               <>
-                Milestones under <span className="text-gradient">pressure.</span>
+                Milestones worth <span className="text-gradient">mentioning.</span>
               </>
             }
             sub="Selected from thousands of participants at national hackathons — and still shipping."

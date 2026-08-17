@@ -8,7 +8,7 @@ export default function Resume() {
     <section id="resume" className="section-pad">
       <div className="container-x">
         <Reveal>
-          <SectionHeading index="07" label="Resume" title="One page. Everything that matters." />
+          <SectionHeading index="" label="Resume" title="One page. Everything that matters." />
         </Reveal>
 
         <Reveal delay={0.08}>

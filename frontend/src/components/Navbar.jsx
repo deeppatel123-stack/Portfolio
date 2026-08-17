@@ -89,7 +89,7 @@ export default function Navbar({ theme, onToggleTheme }) {
           <div className="flex items-center gap-2">
             <a href={SITE.resume} target="_blank" rel="noreferrer" className="btn-outline hidden px-3.5 py-1.5 text-xs lg:inline-flex">
               <FileText size={14} />
-              Resume
+              View Resume
             </a>
             <button
               onClick={onToggleTheme}

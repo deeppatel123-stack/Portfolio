@@ -16,7 +16,7 @@ export default function Experience() {
             label="Experience"
             title={
               <>
-                Internships that shaped <span className="text-gradient">my approach.</span>
+                Where I've <span className="text-gradient">worked.</span>
               </>
             }
           />

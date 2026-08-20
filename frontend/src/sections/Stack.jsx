@@ -24,9 +24,10 @@ import {
   SiVite,
   SiNumpy,
   SiPandas,
+  SiScikitlearn,
   SiPostman
 } from 'react-icons/si'
-import { Palette, Soup, Webhook } from 'lucide-react'
+import { LineChart, Palette, Soup, Webhook } from 'lucide-react'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 import { useTheme } from '../hooks/useTheme'
@@ -56,10 +57,12 @@ const ICON_MAP = {
   SiVite,
   SiNumpy,
   SiPandas,
+  SiScikitlearn,
   SiPostman,
   'lucide:Soup': Soup,
   'lucide:Webhook': Webhook,
-  'lucide:Palette': Palette
+  'lucide:Palette': Palette,
+  'lucide:LineChart': LineChart
 }
 
 function resolveIcon(key) {
@@ -75,6 +78,20 @@ export default function Stack() {
     () => (filter === 'all' ? null : STACK_GROUPS.find((g) => g.id === filter)),
     [filter]
   )
+
+  const orderedGroups = useMemo(() => {
+    if (!activeGroup) return STACK_GROUPS
+    return [
+      activeGroup,
+      ...STACK_GROUPS.filter((g) => g.id !== activeGroup.id)
+    ]
+  }, [activeGroup])
+
+  const ordering = useMemo(() => {
+    const map = {}
+    orderedGroups.forEach((g, i) => (map[g.id] = i))
+    return map
+  }, [orderedGroups])
 
   return (
     <section id="skills" className="section-pad relative overflow-hidden">
@@ -147,91 +164,81 @@ export default function Stack() {
           </p>
 
           <div className="relative">
-            {STACK_GROUPS.map((group, gi) => {
-              const dimmed = activeGroup !== null && activeGroup.id !== group.id
-              const emphasized = activeGroup !== null && activeGroup.id === group.id
-              return (
-                <motion.div
-                  key={group.id}
-                  layout={!reduceMotion}
-                  initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.5, delay: gi * 0.06 }}
-                  className={`grid gap-4 border-b border-paper-line py-8 transition-all duration-300 sm:grid-cols-[230px_1fr] sm:gap-10 sm:py-10 last:border-b-0 dark:border-surface-line ${
-                    dimmed ? 'opacity-35 saturate-[0.55]' : 'opacity-100'
-                  }`}
-                >
-                  <div className="flex items-center gap-3 sm:flex-col sm:items-start sm:gap-1.5">
-                    <span className="font-mono text-[10px] text-ink-faint">0{gi + 1}</span>
-                    <h3 className="font-display text-sm font-bold uppercase tracking-[0.18em] text-carbon dark:text-ink">
-                      {group.label}
-                    </h3>
-                    <span
-                      aria-hidden
-                      className="hidden h-px w-16 bg-gradient-to-r from-mint-dim to-transparent sm:block dark:from-mint"
-                    />
-                  </div>
+            {orderedGroups.map((group, gi) => (
+              <motion.div
+                key={group.id}
+                layout={!reduceMotion}
+                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.5, delay: gi * 0.06 }}
+                className="grid gap-4 border-b border-paper-line py-8 sm:grid-cols-[230px_1fr] sm:gap-10 sm:py-10 last:border-b-0 dark:border-surface-line"
+              >
+                <div className="flex items-center gap-3 sm:flex-col sm:items-start sm:gap-1.5">
+                  <span
+                    className={`font-mono text-[10px] transition-colors duration-300 ${
+                      activeGroup?.id === group.id
+                        ? 'text-mint-dim dark:text-mint'
+                        : 'text-ink-faint'
+                    }`}
+                  >
+                    0{ordering[group.id] + 1}
+                  </span>
+                  <h3 className="font-display text-sm font-bold uppercase tracking-[0.18em] text-carbon dark:text-ink">
+                    {group.label}
+                  </h3>
+                  <span
+                    aria-hidden
+                    className={`hidden h-px w-16 bg-gradient-to-r from-mint-dim to-transparent transition-colors duration-300 sm:block dark:from-mint ${
+                      activeGroup?.id === group.id ? 'bg-gradient-to-r from-mint to-transparent' : ''
+                    }`}
+                  />
+                </div>
 
-                  <div className="group/row flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-paper-line pt-5 transition-opacity duration-300 sm:border-t-0 sm:pt-0 dark:border-surface-line">
-                    {group.items.map((item, ii) => {
-                      const Icon = resolveIcon(item.icon)
-                      const iconColor = item.darkColor && theme === 'dark' ? item.darkColor : item.color
-                      return (
-                        <motion.div
-                          key={`${group.id}-${item.name}`}
-                          initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.4, delay: ii * 0.05 }}
-                          className="relative"
+                <div className="flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-paper-line pt-5 sm:border-t-0 sm:pt-0 dark:border-surface-line">
+                  {group.items.map((item, ii) => {
+                    const Icon = resolveIcon(item.icon)
+                    const iconColor = item.darkColor && theme === 'dark' ? item.darkColor : item.color
+                    return (
+                      <motion.div
+                        key={`${group.id}-${item.name}`}
+                        initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.4, delay: ii * 0.05 }}
+                        className="relative"
+                      >
+                        <div
+                          aria-hidden
+                          className="pointer-events-none absolute -top-11 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-lg border border-paper-line bg-paper-panel px-3 py-1.5 text-center opacity-0 shadow-panel transition-opacity duration-200 group-hover/tech:opacity-100 dark:border-surface-line dark:bg-surface-panel2"
                         >
-                          <div
-                            aria-hidden
-                            className="pointer-events-none absolute -top-11 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-lg border border-paper-line bg-paper-panel px-3 py-1.5 text-center opacity-0 shadow-panel transition-opacity duration-200 group-hover/tech:opacity-100 dark:border-surface-line dark:bg-surface-panel2"
-                          >
-                            <p className="font-mono text-[10px] font-semibold text-mint-dim dark:text-mint">
-                              {item.name}
-                            </p>
-                            <p className="mt-0.5 font-mono text-[9px] text-carbon-muted dark:text-ink-muted">
-                              {item.desc}
-                            </p>
-                          </div>
+                          <p className="font-mono text-[10px] font-semibold text-mint-dim dark:text-mint">
+                            {item.name}
+                          </p>
+                          <p className="mt-0.5 font-mono text-[9px] text-carbon-muted dark:text-ink-muted">
+                            {item.desc}
+                          </p>
+                        </div>
 
-                          <div
-                            className={`group/tech relative flex cursor-default items-center gap-2.5 py-2 transition-all duration-300 group-hover/row:opacity-40 hover:opacity-100 hover:-translate-y-0.5 ${
-                              emphasized ? '-translate-y-0.5' : ''
-                            }`}
-                          >
-                            <span
-                              aria-hidden
-                              className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gradient-to-r from-mint-dim to-violet transition-transform duration-300 group-hover/tech:scale-x-100 dark:from-mint dark:to-violet"
-                            />
-                            <Icon
-                              size={20}
-                              style={{ color: iconColor }}
-                              className={`transition-all duration-300 group-hover/tech:scale-110 group-hover/tech:drop-shadow-[0_0_10px_currentColor] ${
-                                emphasized
-                                  ? 'scale-110 drop-shadow-[0_0_14px_currentColor]'
-                                  : ''
-                              }`}
-                            />
-                            <span
-                              className={`font-display text-sm font-semibold tracking-tight transition-colors duration-300 ${
-                                emphasized
-                                  ? 'text-carbon dark:text-ink'
-                                  : 'text-carbon-muted group-hover/tech:text-carbon dark:text-ink-muted dark:group-hover/tech:text-ink'
-                              }`}
-                            >
-                              {item.name}
-                            </span>
-                          </div>
-                        </motion.div>
-                      )
-                    })}
-                  </div>
-                </motion.div>
-              )
-            })}
+                        <div className="group/tech relative flex cursor-default items-center gap-2.5 py-2 transition-all duration-200 hover:-translate-y-1 hover:scale-[1.05]">
+                          <span
+                            aria-hidden
+                            className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gradient-to-r from-mint-dim to-violet transition-transform duration-200 group-hover/tech:scale-x-100 dark:from-mint dark:to-violet"
+                          />
+                          <Icon
+                            size={20}
+                            style={{ color: iconColor }}
+                            className="transition-all duration-200 group-hover/tech:scale-110 group-hover/tech:drop-shadow-[0_0_10px_currentColor]"
+                          />
+                          <span className="font-display text-sm font-semibold tracking-tight text-carbon-muted transition-colors duration-200 group-hover/tech:text-carbon dark:text-ink-muted dark:group-hover/tech:text-ink">
+                            {item.name}
+                          </span>
+                        </div>
+                      </motion.div>
+                    )
+                  })}
+                </div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </div>

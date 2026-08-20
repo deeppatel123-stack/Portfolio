@@ -28,7 +28,7 @@ export default function About() {
           />
         </Reveal>
 
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:items-start">
+        <div className="grid gap-12 lg:grid-cols-[11fr_9fr] lg:gap-16 lg:items-start">
           <Reveal delay={0.08}>
             <div className="space-y-5 leading-relaxed text-carbon-muted dark:text-ink-muted">
               <p className="text-lg text-carbon dark:text-ink">

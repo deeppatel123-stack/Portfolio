@@ -47,12 +47,14 @@ export const STACK_GROUPS = [
     label: 'Data / ML',
     items: [
       { name: 'NumPy', icon: 'SiNumpy', color: '#013243', darkColor: '#4DABCF', desc: 'Numerical computing for Python' },
-      { name: 'Pandas', icon: 'SiPandas', color: '#150458', darkColor: '#9A87F5', desc: 'Data analysis and manipulation' }
+      { name: 'Pandas', icon: 'SiPandas', color: '#150458', darkColor: '#9A87F5', desc: 'Data analysis and manipulation' },
+      { name: 'Matplotlib', icon: 'lucide:LineChart', color: '#11557C', darkColor: '#5B9BD5', desc: 'Plotting and visualization for Python' },
+      { name: 'Scikit-learn', icon: 'SiScikitlearn', color: '#F7931E', desc: 'Machine learning in Python' }
     ]
   },
   {
     id: 'tools',
-    label: 'Tools & API',
+    label: 'Tools & Libraries',
     items: [
       { name: 'BeautifulSoup', icon: 'lucide:Soup', color: '#6E7580', desc: 'Python library for web scraping' },
       { name: 'Requests', icon: 'lucide:Webhook', color: '#6E7580', desc: 'Python HTTP library' },

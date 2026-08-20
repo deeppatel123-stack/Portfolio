@@ -103,20 +103,38 @@ export default function Stack() {
 
         <Reveal delay={0.06}>
           <div className="mb-12 flex flex-wrap gap-2" role="group" aria-label="Filter technologies">
-            {FILTERS.map((f) => (
-              <button
-                key={f.id}
-                onClick={() => setFilter(f.id)}
-                aria-pressed={filter === f.id}
-                className={`rounded-full border px-4 py-1.5 font-mono text-xs transition-all duration-300 ${
-                  filter === f.id
-                    ? 'border-mint-dim bg-mint-soft text-mint-dim dark:border-mint dark:bg-mint/10 dark:text-mint'
-                    : 'border-paper-line text-carbon-muted hover:border-mint-dim/50 hover:text-mint-dim dark:border-surface-line dark:text-ink-muted dark:hover:border-mint/50 dark:hover:text-mint'
-                }`}
-              >
-                {f.label}
-              </button>
-            ))}
+            {FILTERS.map((f) => {
+              const isActive = filter === f.id
+              return (
+                <button
+                  key={f.id}
+                  onClick={() => setFilter(f.id)}
+                  aria-pressed={isActive}
+                  className={`relative rounded-full px-4 py-2.5 font-mono text-xs transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint-dim dark:focus-visible:outline-mint ${
+                    isActive
+                      ? 'font-semibold text-mint-dim dark:text-mint'
+                      : 'text-carbon-muted hover:text-mint-dim dark:text-ink-muted dark:hover:text-mint'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="skills-filter-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-full border border-mint-dim bg-mint-soft shadow-[0_0_18px_-6px_rgba(18,169,138,0.55)] dark:border-mint dark:bg-mint/10 dark:shadow-[0_0_18px_-6px_rgba(47,224,184,0.45)]"
+                    />
+                  )}
+                  <span className="relative z-10 flex items-center gap-1.5">
+                    <span
+                      aria-hidden
+                      className={`h-1.5 w-1.5 rounded-full bg-current transition-transform duration-300 ${
+                        isActive ? 'scale-100' : 'scale-0'
+                      }`}
+                    />
+                    {f.label}
+                  </span>
+                </button>
+              )
+            })}
           </div>
         </Reveal>
 
@@ -131,6 +149,7 @@ export default function Stack() {
           <div className="relative">
             {STACK_GROUPS.map((group, gi) => {
               const dimmed = activeGroup !== null && activeGroup.id !== group.id
+              const emphasized = activeGroup !== null && activeGroup.id === group.id
               return (
                 <motion.div
                   key={group.id}
@@ -139,8 +158,8 @@ export default function Stack() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ duration: 0.5, delay: gi * 0.06 }}
-                  className={`grid gap-4 border-b border-paper-line py-8 transition-all duration-500 sm:grid-cols-[230px_1fr] sm:gap-10 sm:py-10 last:border-b-0 dark:border-surface-line ${
-                    dimmed ? 'opacity-30 blur-[0.5px]' : 'opacity-100'
+                  className={`grid gap-4 border-b border-paper-line py-8 transition-all duration-300 sm:grid-cols-[230px_1fr] sm:gap-10 sm:py-10 last:border-b-0 dark:border-surface-line ${
+                    dimmed ? 'opacity-35 saturate-[0.55]' : 'opacity-100'
                   }`}
                 >
                   <div className="flex items-center gap-3 sm:flex-col sm:items-start sm:gap-1.5">
@@ -178,7 +197,11 @@ export default function Stack() {
                             </p>
                           </div>
 
-                          <div className="group/tech relative flex cursor-default items-center gap-2.5 py-2 opacity-100 transition-all duration-300 group-hover/row:opacity-40 hover:opacity-100 hover:-translate-y-0.5">
+                          <div
+                            className={`group/tech relative flex cursor-default items-center gap-2.5 py-2 transition-all duration-300 group-hover/row:opacity-40 hover:opacity-100 hover:-translate-y-0.5 ${
+                              emphasized ? '-translate-y-0.5' : ''
+                            }`}
+                          >
                             <span
                               aria-hidden
                               className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gradient-to-r from-mint-dim to-violet transition-transform duration-300 group-hover/tech:scale-x-100 dark:from-mint dark:to-violet"
@@ -186,9 +209,19 @@ export default function Stack() {
                             <Icon
                               size={20}
                               style={{ color: iconColor }}
-                              className="transition-all duration-300 group-hover/tech:scale-110 group-hover/tech:drop-shadow-[0_0_10px_currentColor]"
+                              className={`transition-all duration-300 group-hover/tech:scale-110 group-hover/tech:drop-shadow-[0_0_10px_currentColor] ${
+                                emphasized
+                                  ? 'scale-110 drop-shadow-[0_0_14px_currentColor]'
+                                  : ''
+                              }`}
                             />
-                            <span className="font-display text-sm font-semibold tracking-tight text-carbon-muted transition-colors duration-200 group-hover/tech:text-carbon dark:text-ink-muted dark:group-hover/tech:text-ink">
+                            <span
+                              className={`font-display text-sm font-semibold tracking-tight transition-colors duration-300 ${
+                                emphasized
+                                  ? 'text-carbon dark:text-ink'
+                                  : 'text-carbon-muted group-hover/tech:text-carbon dark:text-ink-muted dark:group-hover/tech:text-ink'
+                              }`}
+                            >
                               {item.name}
                             </span>
                           </div>

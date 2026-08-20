@@ -1,6 +1,15 @@
 import { motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, FileText, Send } from 'lucide-react'
+import {
+  SiGithub,
+  SiReact,
+  SiNodedotjs,
+  SiMongodb,
+  SiDjango,
+  SiSpringboot
+} from 'react-icons/si'
+import { ArrowUpRight, Brain, FileText, Network, Send } from 'lucide-react'
 import { SITE } from '../data/site'
+import { useTheme } from '../hooks/useTheme'
 
 const FRAGMENTS = [
   { text: 'REACT', x: '4%', y: '14%', size: 'text-2xl', accent: false, delay: 0 },
@@ -10,6 +19,188 @@ const FRAGMENTS = [
   { text: 'SPRING BOOT', x: '88%', y: '48%', size: 'text-lg', accent: false, delay: 1.8 },
   { text: 'ML', x: '14%', y: '46%', size: 'text-xl', accent: true, delay: 2.6 }
 ]
+
+const CODE_FRAGMENTS = [
+  { text: "await api.post('/apply')", x: '4%', y: '6%' },
+  { text: 'model.predict(doc)', x: '64%', y: '4%' },
+  { text: '{ title, stack, tags }', x: '56%', y: '46%' },
+  { text: 'SELECT * FROM opportunities;', x: '-2%', y: '52%' },
+  { text: '@RestController', x: '36%', y: '86%' },
+  { text: 'npm run build ✓', x: '76%', y: '84%' }
+]
+
+function CanvasNode({ icon: Icon, label, color, x, y, floatDelay }) {
+  const reduceMotion = useReducedMotion()
+  return (
+    <motion.div
+      initial={reduceMotion ? false : { opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.6, delay: floatDelay }}
+      style={{ left: x, top: y }}
+      className="absolute z-10"
+    >
+      <motion.div
+        animate={
+          reduceMotion
+            ? undefined
+            : { y: [0, -6, 0], transition: { duration: 7, repeat: Infinity, ease: 'easeInOut', delay: floatDelay } }
+        }
+        className="flex items-center gap-2 rounded-full border border-paper-line bg-paper-panel/80 py-1.5 pl-2 pr-3.5 shadow-panel backdrop-blur-sm dark:border-surface-line dark:bg-surface-panel/80"
+      >
+        <Icon size={15} style={{ color }} />
+        <span className="font-mono text-[11px] font-semibold text-carbon dark:text-ink">
+          {label}
+        </span>
+      </motion.div>
+    </motion.div>
+  )
+}
+
+function FlowLine({ left, top, height, delay }) {
+  const reduceMotion = useReducedMotion()
+  return (
+    <div
+      aria-hidden
+      className="absolute w-px bg-gradient-to-b from-mint-dim/40 via-mint/40 to-violet/40"
+      style={{ left, top, height }}
+    >
+      {!reduceMotion && (
+        <span className="animate-flow absolute left-1/2 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-mint shadow-[0_0_8px_rgba(47,224,184,0.8)]" />
+      )}
+    </div>
+  )
+}
+
+function CodeCanvas() {
+  const reduceMotion = useReducedMotion()
+  const { theme } = useTheme()
+  const githubColor = theme === 'dark' ? '#E6EDF3' : '#181717'
+  const djangoColor = theme === 'dark' ? '#44B78B' : '#092E20'
+
+  return (
+    <motion.div
+      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.7, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+      aria-hidden
+      className="relative mx-auto w-full"
+      style={{ perspective: '1400px' }}
+    >
+      <div
+        className="relative h-[340px] w-full sm:h-[420px] lg:h-[500px]"
+        style={{ transformStyle: 'preserve-3d', transform: 'rotateX(4deg)' }}
+      >
+        <div
+          aria-hidden
+          className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-mint/15 via-transparent to-violet/15 blur-2xl"
+        />
+
+        {CODE_FRAGMENTS.map((f) => (
+          <motion.span
+            key={f.text}
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.8 }}
+            className="absolute hidden font-mono text-[10px] tracking-wide text-ink-faint/80 sm:block"
+            style={{ left: f.x, top: f.y }}
+          >
+            <motion.span
+              className="inline-block"
+              animate={
+                reduceMotion
+                  ? undefined
+                  : { y: [0, -5, 0], transition: { duration: 9, repeat: Infinity, ease: 'easeInOut' } }
+              }
+            >
+              {f.text}
+            </motion.span>
+          </motion.span>
+        ))}
+
+        <motion.span
+          initial={reduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 1.2 }}
+          className="absolute right-[6%] top-[2%]"
+        >
+          <motion.span
+            className="inline-block"
+            animate={
+              reduceMotion
+                ? undefined
+                : { y: [0, -7, 0], transition: { duration: 8, repeat: Infinity, ease: 'easeInOut' } }
+            }
+          >
+            <SiGithub size={22} style={{ color: githubColor }} className="opacity-70" />
+          </motion.span>
+        </motion.span>
+
+        <FlowLine left="24%" top="30%" height="40%" delay={0} />
+        <FlowLine left="50%" top="34%" height="32%" delay={1.6} />
+        <FlowLine left="76%" top="30%" height="40%" delay={3.2} />
+
+        <svg
+          className="absolute inset-0 h-full w-full"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+          aria-hidden
+        >
+          <line
+            x1="24"
+            y1="70"
+            x2="76"
+            y2="70"
+            stroke="#2FE0B8"
+            strokeOpacity="0.35"
+            strokeWidth="1"
+            vectorEffect="non-scaling-stroke"
+            strokeDasharray="3 4"
+            className={reduceMotion ? '' : 'animate-dash'}
+          />
+          <line
+            x1="50"
+            y1="66"
+            x2="50"
+            y2="70"
+            stroke="#9CA6FF"
+            strokeOpacity="0.5"
+            strokeWidth="1"
+            vectorEffect="non-scaling-stroke"
+          />
+          <circle cx="50" cy="68" r="0.8" fill="#9CA6FF" />
+        </svg>
+
+        <CanvasNode icon={SiReact} label="React" color="#61DAFB" x="17%" y="18%" floatDelay={0.4} />
+        <CanvasNode icon={SiNodedotjs} label="Node.js" color="#5FA04E" x="18%" y="50%" floatDelay={0.7} />
+        <CanvasNode icon={SiMongodb} label="MongoDB" color="#47A248" x="16%" y="70%" floatDelay={1} />
+
+        <CanvasNode icon={SiDjango} label="Django" color={djangoColor} x="43%" y="22%" floatDelay={0.6} />
+        <CanvasNode icon={Brain} label="Machine Learning" color="#9CA6FF" x="38%" y="66%" floatDelay={0.9} />
+
+        <CanvasNode icon={SiSpringboot} label="Spring Boot" color="#6DB33F" x="69%" y="18%" floatDelay={0.8} />
+        <CanvasNode icon={Network} label="REST APIs" color="#2FE0B8" x="68%" y="70%" floatDelay={1.1} />
+
+        <motion.span
+          initial={reduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 1.4 }}
+          className="absolute left-[8%] top-[10%] hidden lg:block"
+        >
+          <motion.span
+            className="inline-block"
+            animate={
+              reduceMotion
+                ? undefined
+                : { y: [0, -6, 0], transition: { duration: 10, repeat: Infinity, ease: 'easeInOut' } }
+            }
+          >
+            <SiReact size={20} style={{ color: '#61DAFB' }} className="opacity-60" />
+          </motion.span>
+        </motion.span>
+      </div>
+    </motion.div>
+  )
+}
 
 export default function Hero() {
   const reduceMotion = useReducedMotion()
@@ -58,8 +249,8 @@ export default function Hero() {
         </motion.span>
       ))}
 
-      <div className="container-x relative">
-        <div className="max-w-3xl">
+      <div className="container-x relative grid items-center gap-16 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
+        <div>
           <motion.p {...fade(0)} className="kicker">
             <span className="text-mint-dim dark:text-mint">01</span> · SOFTWARE ENGINEER
           </motion.p>
@@ -137,6 +328,8 @@ export default function Hero() {
             <span>9.44 Diploma CGPA</span>
           </motion.div>
         </div>
+
+        <CodeCanvas />
       </div>
     </section>
   )

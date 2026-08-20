@@ -57,10 +57,19 @@ export default {
       },
       animation: {
         blink: 'blink 1.1s steps(1) infinite',
-        'ping-slow': 'ping 2.4s cubic-bezier(0,0,0.2,1) infinite'
+        'ping-slow': 'ping 2.4s cubic-bezier(0,0,0.2,1) infinite',
+        dash: 'dash 2.2s linear infinite',
+        flow: 'flow 4.5s ease-in-out infinite'
       },
       keyframes: {
-        blink: { '0%,49%': { opacity: 1 }, '50%,100%': { opacity: 0 } }
+        blink: { '0%,49%': { opacity: 1 }, '50%,100%': { opacity: 0 } },
+        dash: { to: { strokeDashoffset: -14 } },
+        flow: {
+          '0%': { top: '-2px', opacity: 0 },
+          '15%': { opacity: 1 },
+          '85%': { opacity: 1 },
+          '100%': { top: 'calc(100% - 2px)', opacity: 0 }
+        }
       }
     }
   },

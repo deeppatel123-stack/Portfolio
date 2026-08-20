@@ -5,6 +5,7 @@ export const PROJECTS = [
     id: 'skillsync-ai',
     index: '01',
     title: 'SkillSync AI',
+    meta: 'MERN Stack · Django · Machine Learning',
     tagline: 'AI-powered student opportunities management platform.',
     description:
       'Student opportunities management platform connecting students, colleges, companies and administrators for internships, jobs and hackathons.',
@@ -41,9 +42,10 @@ export const PROJECTS = [
     id: 'rental-management',
     index: '02',
     title: 'Rental Management System',
+    meta: 'MERN Stack',
     tagline: 'Full-stack rental and property management application.',
     description:
-      'A MERN application for managing users, properties and rentals — from REST APIs with full CRUD operations to a responsive React frontend backed by MongoDB.',
+      'Full-stack rental and property management application using React.js, Node.js, Express.js and MongoDB.',
     stack: ['React', 'Node.js', 'Express.js', 'MongoDB'],
     features: [
       'React frontend',
@@ -78,9 +80,10 @@ export const PROJECTS = [
     id: 'gearguard',
     index: '03',
     title: 'GearGuard',
+    meta: 'MERN Stack',
     tagline: 'Hackathon-built vehicle & equipment management platform.',
     description:
-      'Built under strict hackathon time constraints to solve a real-world tracking problem — a full-stack MERN application for vehicles and equipment.',
+      'Hackathon-built MERN application addressing a real-world problem using React, Node.js/Express, REST APIs and MongoDB.',
     stack: ['React', 'Node.js', 'Express.js', 'REST APIs', 'MongoDB'],
     features: [
       'React frontend',
@@ -113,9 +116,10 @@ export const PROJECTS = [
     id: 'docclassifier',
     index: '04',
     title: 'DocClassifier',
+    meta: 'MERN Stack · Machine Learning',
     tagline: 'Machine-learning-enabled document classification.',
     description:
-      'An application for automated document categorization — combining a MERN backend with a machine learning model served through APIs.',
+      'Machine-learning-enabled application for automated document classification integrated with a MERN backend.',
     stack: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Machine Learning'],
     features: [
       'Automated document classification',
@@ -150,9 +154,10 @@ export const PROJECTS = [
     id: 'cinewave',
     index: '05',
     title: 'CineWave',
+    meta: 'Python · Django · SQLite',
     tagline: 'Dynamic movie web application built with Django.',
     description:
-      'A Django-based movie web application with content management, a dynamic interface and SQLite for data persistence.',
+      'Dynamic movie web application built with Django and SQLite with movie/content management functionality.',
     stack: ['Python', 'Django', 'SQLite'],
     features: [
       'Movie / content management',

@@ -28,7 +28,7 @@ export default function About() {
           />
         </Reveal>
 
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16 lg:items-start">
           <Reveal delay={0.08}>
             <div className="space-y-5 leading-relaxed text-carbon-muted dark:text-ink-muted">
               <p className="text-lg text-carbon dark:text-ink">
@@ -52,7 +52,7 @@ export default function About() {
           </Reveal>
 
           <Reveal delay={0.16}>
-            <div className="card p-6 sm:p-8">
+            <div className="card h-auto p-6 sm:p-8">
               <div className="mb-7 flex items-center justify-between">
                 <p className="corner-label">
                   <span className="text-mint-dim dark:text-mint">CAREER</span> SNAPSHOT

@@ -20,11 +20,16 @@ import {
   SiGit,
   SiGithub,
   SiFigma,
-  SiStreamlit
+  SiStreamlit,
+  SiVite,
+  SiNumpy,
+  SiPandas,
+  SiPostman
 } from 'react-icons/si'
 import { Palette, Soup, Webhook } from 'lucide-react'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
+import { useTheme } from '../hooks/useTheme'
 import { FILTERS, STACK_GROUPS } from '../data/skills'
 
 const ICON_MAP = {
@@ -48,6 +53,10 @@ const ICON_MAP = {
   SiGithub,
   SiFigma,
   SiStreamlit,
+  SiVite,
+  SiNumpy,
+  SiPandas,
+  SiPostman,
   'lucide:Soup': Soup,
   'lucide:Webhook': Webhook,
   'lucide:Palette': Palette
@@ -59,6 +68,7 @@ function resolveIcon(key) {
 
 export default function Stack() {
   const reduceMotion = useReducedMotion()
+  const { theme } = useTheme()
   const [filter, setFilter] = useState('all')
 
   const activeGroup = useMemo(
@@ -147,6 +157,7 @@ export default function Stack() {
                   <div className="group/row flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-paper-line pt-5 transition-opacity duration-300 sm:border-t-0 sm:pt-0 dark:border-surface-line">
                     {group.items.map((item, ii) => {
                       const Icon = resolveIcon(item.icon)
+                      const iconColor = item.darkColor && theme === 'dark' ? item.darkColor : item.color
                       return (
                         <motion.div
                           key={`${group.id}-${item.name}`}
@@ -167,14 +178,15 @@ export default function Stack() {
                             </p>
                           </div>
 
-                          <div className="group/tech relative flex cursor-default items-center gap-2.5 py-2 opacity-100 transition-opacity duration-300 group-hover/row:opacity-40 hover:opacity-100">
+                          <div className="group/tech relative flex cursor-default items-center gap-2.5 py-2 opacity-100 transition-all duration-300 group-hover/row:opacity-40 hover:opacity-100 hover:-translate-y-0.5">
                             <span
                               aria-hidden
                               className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-gradient-to-r from-mint-dim to-violet transition-transform duration-300 group-hover/tech:scale-x-100 dark:from-mint dark:to-violet"
                             />
                             <Icon
                               size={20}
-                              className="text-carbon-muted transition-all duration-200 group-hover/tech:scale-110 group-hover/tech:text-mint-dim group-hover/tech:drop-shadow-[0_0_10px_rgba(47,224,184,0.4)] dark:text-ink-muted dark:group-hover/tech:text-mint"
+                              style={{ color: iconColor }}
+                              className="transition-all duration-300 group-hover/tech:scale-110 group-hover/tech:drop-shadow-[0_0_10px_currentColor]"
                             />
                             <span className="font-display text-sm font-semibold tracking-tight text-carbon-muted transition-colors duration-200 group-hover/tech:text-carbon dark:text-ink-muted dark:group-hover/tech:text-ink">
                               {item.name}

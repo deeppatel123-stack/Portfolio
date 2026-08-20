@@ -73,13 +73,19 @@ export default function Navbar({ theme, onToggleTheme }) {
               <button
                 key={link.id}
                 onClick={() => scrollTo(link.id)}
-                className={`rounded-md px-3 py-1.5 text-sm transition-colors ${
+                className={`relative rounded-md px-3 py-1.5 text-sm transition-colors ${
                   active === link.id
-                    ? 'bg-mint-soft font-semibold text-mint-dim dark:text-mint'
+                    ? 'font-semibold text-mint-dim dark:text-mint'
                     : 'text-carbon-muted hover:text-carbon dark:text-ink-muted dark:hover:text-ink'
                 }`}
               >
                 {link.label}
+                <span
+                  aria-hidden
+                  className={`absolute inset-x-3 -bottom-0.5 h-px bg-gradient-to-r from-mint-dim to-violet transition-opacity duration-300 dark:from-mint dark:to-violet ${
+                    active === link.id ? 'opacity-100' : 'opacity-0'
+                  }`}
+                />
               </button>
             ))}
           </div>

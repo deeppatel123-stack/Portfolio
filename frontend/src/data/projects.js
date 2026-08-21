@@ -184,5 +184,79 @@ export const PROJECTS = [
       built:
         'Django models and views for content management, SQLite persistence and a dynamic user-facing interface.'
     }
+  },
+  {
+    id: 'yojanasetu',
+    index: '06',
+    title: 'Yojana Setu',
+    meta: 'MERN Stack · JWT Auth',
+    tagline: 'Government scheme discovery platform for students and farmers.',
+    description:
+      'Web application helping Indian students and farmers discover and access government schemes they are eligible for.',
+    stack: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Tailwind CSS'],
+    features: [
+      'Scheme discovery for students and farmers',
+      'Eligibility-based scheme access',
+      'JWT authentication with secure sessions',
+      'React frontend with Express + MongoDB backend'
+    ],
+    year: '2026',
+    highlight: false,
+    repoName: 'YojanaSetu',
+    github: `${GITHUB}/YojanaSetu`,
+    demo: null,
+    architecture: [
+      { label: 'React', sub: 'frontend' },
+      { label: 'Node.js / Express', sub: 'REST APIs' },
+      { label: 'JWT', sub: 'authentication' },
+      { label: 'MongoDB', sub: 'persistence' }
+    ],
+    caseStudy: {
+      problem:
+        'Indian students and farmers struggle to discover which government schemes they are eligible for — information is scattered across portals and notices.',
+      solution:
+        'A web platform that bridges citizens and government benefits by helping users discover and access schemes matching their profile.',
+      architecture:
+        'React frontend → Node.js / Express REST APIs with JWT authentication → MongoDB persistence.',
+      built:
+        'React + Tailwind frontend, Express REST backend with JWT-based auth (bcrypt, jsonwebtoken) and MongoDB schemas via Mongoose.'
+    }
+  },
+  {
+    id: 'ecosphere',
+    index: '07',
+    title: 'EcoSphere',
+    meta: 'MERN Stack · Data Visualization',
+    tagline: 'Enterprise sustainability and ESG management platform.',
+    description:
+      'Enterprise sustainability management platform to plan, monitor and report Environmental, Social and Governance (ESG) footprints.',
+    stack: ['React', 'Node.js', 'Express.js', 'MongoDB'],
+    features: [
+      'ESG footprint planning, monitoring and reporting',
+      'Data visualization dashboards',
+      'JWT authentication with hardened API (helmet, rate limiting)',
+      'MERN full-stack architecture'
+    ],
+    year: '2026',
+    highlight: false,
+    repoName: 'EcoShphere',
+    github: `${GITHUB}/EcoShphere`,
+    demo: null,
+    architecture: [
+      { label: 'React', sub: 'frontend' },
+      { label: 'Node.js / Express', sub: 'REST APIs' },
+      { label: 'JWT', sub: 'authentication' },
+      { label: 'MongoDB', sub: 'persistence' }
+    ],
+    caseStudy: {
+      problem:
+        'Organizations need a structured way to plan, monitor and report their Environmental, Social and Governance footprints.',
+      solution:
+        'An enterprise platform where sustainability data is tracked, visualized and reported through dashboards backed by a secure API.',
+      architecture:
+        'React frontend → Node.js / Express REST APIs secured with JWT, helmet and rate limiting → MongoDB persistence.',
+      built:
+        'React dashboard frontend with chart visualizations, hardened Express REST backend with JWT auth, and MongoDB schemas via Mongoose.'
+    }
   }
 ]

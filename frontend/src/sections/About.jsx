@@ -7,7 +7,7 @@ const SNAPSHOT = [
   { value: 5, suffix: 'th', label: 'Semester', sub: 'B.E. Computer Science Engineering' },
   { value: 9.44, decimals: 2, suffix: '/10', label: 'Diploma CGPA', sub: 'Government Polytechnic Jamnagar' },
   { value: 2, suffix: '', label: 'Internships', sub: 'Spring Boot · JavaScript' },
-  { value: 5, suffix: '', label: 'Featured Projects', sub: 'Full-stack, Django & ML' },
+  { value: 7, suffix: '', label: 'Featured Projects', sub: 'Full-stack, Django & ML' },
   { value: 3, suffix: '', label: 'Hackathon Achievements', sub: 'Top 75 · Top 100 · 36 hours' }
 ]
 

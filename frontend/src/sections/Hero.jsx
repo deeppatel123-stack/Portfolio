@@ -4,29 +4,33 @@ import { ArrowUpRight, FileText, Send } from 'lucide-react'
 import { SITE } from '../data/site'
 
 const FRAGMENTS = [
-  { text: 'REACT', x: '4%', y: '16%', size: 'text-2xl', accent: false, delay: 0 },
-  { text: 'DJANGO', x: '86%', y: '20%', size: 'text-xl', accent: true, delay: 1.2 },
-  { text: 'NODE.JS', x: '78%', y: '74%', size: 'text-xl', accent: false, delay: 2.1 },
-  { text: 'MONGODB', x: '6%', y: '80%', size: 'text-lg', accent: false, delay: 3 },
-  { text: 'SPRING BOOT', x: '90%', y: '48%', size: 'text-lg', accent: false, delay: 1.8 },
-  { text: 'ML', x: '14%', y: '40%', size: 'text-xl', accent: true, delay: 2.6 }
+  { text: 'DJANGO', x: '2%', y: '18%', size: 'text-3xl', accent: true, delay: 0 },
+  { text: 'SPRING BOOT', x: '84%', y: '24%', size: 'text-2xl', accent: false, delay: 1.2 },
+  { text: 'NODE.JS', x: '80%', y: '72%', size: 'text-2xl', accent: false, delay: 2.1 },
+  { text: 'MONGODB', x: '4%', y: '76%', size: 'text-xl', accent: false, delay: 3 }
 ]
 
 const CODE_LINES = [
-  [
-    { t: 'const', c: 'text-mint' },
-    { t: ' build ', c: 'text-ink' },
-    { t: '= ', c: 'text-ink-faint' },
-    { t: '()', c: 'text-ink' },
-    { t: ' =>', c: 'text-mint' },
-    { t: ' {', c: 'text-ink-faint' }
-  ],
-  [
-    { t: '  return ', c: 'text-mint' },
-    { t: '"practical software"', c: 'text-violet' },
-    { t: ';', c: 'text-ink-faint' }
-  ],
-  [{ t: '};', c: 'text-ink-faint' }]
+  {
+    n: '01',
+    tokens: [
+      { t: 'const', c: 'text-mint' },
+      { t: ' build ', c: 'text-ink' },
+      { t: '= ', c: 'text-ink-faint' },
+      { t: '()', c: 'text-ink-faint' },
+      { t: ' =>', c: 'text-ink-faint' },
+      { t: ' {', c: 'text-ink-faint' }
+    ]
+  },
+  {
+    n: '02',
+    tokens: [
+      { t: '  return ', c: 'text-mint' },
+      { t: '"practical software"', c: 'text-violet' },
+      { t: ';', c: 'text-ink-faint' }
+    ]
+  },
+  { n: '03', tokens: [{ t: '};', c: 'text-ink-faint' }] }
 ]
 
 const PANEL_TECH = [
@@ -46,63 +50,92 @@ function CodeWorkspace() {
 
   return (
     <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-      className="mx-auto w-full max-w-[420px]"
+      className="group/ws mx-auto w-full max-w-[420px]"
       role="img"
-      aria-label="Code workspace showing a small JavaScript snippet"
+      aria-label="Developer workspace showing a small JavaScript snippet"
     >
-      <div className="overflow-hidden rounded-xl border border-surface-line2 bg-surface-panel shadow-lift">
-        <div className="flex items-center gap-1.5 border-b border-surface-line px-4 py-3">
-          <span className="h-2 w-2 rounded-full bg-surface-line2" />
-          <span className="h-2 w-2 rounded-full bg-surface-line2" />
-          <span className="h-2 w-2 rounded-full bg-mint-dim/60" />
-          <span className="ml-auto font-mono text-[9px] uppercase tracking-[0.25em] text-ink-faint">
-            workspace
-          </span>
-        </div>
+      <div className="rounded-2xl bg-gradient-to-b from-mint/25 via-surface-line2 to-surface-line2 p-px shadow-lift transition-all duration-300 group-hover/ws:-translate-y-1 group-hover/ws:from-mint/40 group-hover/ws:shadow-[0_20px_50px_-18px_rgba(16,18,22,0.5)] dark:group-hover/ws:shadow-[0_20px_50px_-18px_rgba(0,0,0,0.65)]">
+        <div className="relative overflow-hidden rounded-[15px] bg-gradient-to-b from-[#16181D] to-[#101216]">
+          <span
+            aria-hidden
+            className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-mint/30 to-transparent"
+          />
 
-        <div className="px-5 py-5 font-mono text-[12.5px] leading-[1.9] sm:text-[13px]">
-          {CODE_LINES.map((line, li) => (
-            <motion.p key={li} {...softFade(0.35 + li * 0.14)} className="whitespace-pre">
-              {line.map((token, ti) => (
-                <span key={ti} className={token.c}>
-                  {token.t}
-                </span>
-              ))}
-            </motion.p>
-          ))}
-          <motion.p {...softFade(0.85)} aria-hidden className="whitespace-pre">
-            <span className="inline-block h-[15px] w-[7px] translate-y-[3px] animate-blink bg-mint" />
-          </motion.p>
-        </div>
-
-        <div className="border-t border-surface-line px-5 py-3.5">
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-            {PANEL_TECH.map((tech, i) => (
-              <motion.span
-                key={tech.label}
-                {...softFade(0.75 + i * 0.1)}
-                className="flex items-center gap-1.5"
-              >
-                <tech.icon size={13} style={{ color: tech.color }} />
-                <span className="font-mono text-[11px] font-medium text-ink-muted">
-                  {tech.label}
-                </span>
-              </motion.span>
-            ))}
+          <div className="flex items-center gap-1.5 border-b border-surface-line/80 px-4 py-3">
+            <span className="h-2 w-2 rounded-full bg-surface-line2" />
+            <span className="h-2 w-2 rounded-full bg-surface-line2" />
+            <span className="h-2 w-2 rounded-full bg-mint-dim" />
+            <span className="ml-3 font-mono text-[9px] text-ink-faint">deep.dev</span>
+            <span className="ml-auto font-mono text-[9px] uppercase tracking-[0.25em] text-ink-faint">
+              workspace
+            </span>
           </div>
-        </div>
 
-        <div className="border-t border-surface-line px-5 py-3">
-          <motion.p
-            {...softFade(1.05)}
-            className="flex items-center gap-2 font-mono text-[10px] tracking-wide text-ink-muted"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-mint" />
-            building &amp; learning
-          </motion.p>
+          <div className="relative px-4 py-5 sm:px-5">
+            <span
+              aria-hidden
+              className="absolute bottom-5 left-0 top-5 w-px bg-gradient-to-b from-mint/50 via-violet/30 to-transparent"
+            />
+            <div className="font-mono text-[12.5px] leading-[1.9] sm:text-[13px]">
+              {CODE_LINES.map((line, li) => (
+                <motion.p key={line.n} {...softFade(0.35 + li * 0.14)} className="flex whitespace-pre">
+                  <span className="w-7 shrink-0 select-none pr-3 text-right text-[10px] leading-[2.35] text-ink-faint/70">
+                    {line.n}
+                  </span>
+                  <span>
+                    {line.tokens.map((token, ti) => (
+                      <span key={ti} className={token.c}>
+                        {token.t}
+                      </span>
+                    ))}
+                  </span>
+                </motion.p>
+              ))}
+              <motion.p {...softFade(0.85)} className="flex whitespace-pre">
+                <span className="w-7 shrink-0 select-none pr-3 text-right text-[10px] leading-[2.35] text-ink-faint/70">
+                  04
+                </span>
+                <span aria-hidden className="inline-block h-[14px] w-[7px] translate-y-[6px] animate-blink bg-mint" />
+              </motion.p>
+            </div>
+          </div>
+
+          <div className="border-t border-surface-line/80 px-5 py-3.5">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              {PANEL_TECH.map((tech, i) => (
+                <motion.span
+                  key={tech.label}
+                  {...softFade(0.75 + i * 0.1)}
+                  className="group/tl flex cursor-default items-center gap-1.5 transition-transform duration-200 hover:scale-105"
+                >
+                  <tech.icon
+                    size={13}
+                    style={{ color: tech.color }}
+                    className="transition-all duration-200 group-hover/tl:scale-110 group-hover/tl:brightness-125"
+                  />
+                  <span className="font-mono text-[11px] font-medium text-ink-muted transition-colors duration-200 group-hover/tl:text-ink">
+                    {tech.label}
+                  </span>
+                </motion.span>
+              ))}
+            </div>
+          </div>
+
+          <div className="border-t border-surface-line/80 px-5 py-3">
+            <motion.p
+              {...softFade(1.05)}
+              className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted"
+            >
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mint opacity-50" />
+                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-mint" />
+              </span>
+              Building · Learning · Shipping
+            </motion.p>
+          </div>
         </div>
       </div>
     </motion.div>
@@ -139,10 +172,10 @@ export default function Hero() {
           style={{ left: f.x, top: f.y }}
         >
           <motion.span
-            className={`inline-block ${f.size} ${
+            className={`inline-block blur-[2px] ${f.size} ${
               f.accent
-                ? 'text-mint-dim/10 dark:text-mint/10'
-                : 'text-carbon/[0.05] dark:text-ink/[0.06]'
+                ? 'text-mint-dim/[0.08] dark:text-mint/[0.08]'
+                : 'text-carbon/[0.04] dark:text-ink/[0.05]'
             }`}
             animate={
               reduceMotion

@@ -1,71 +1,54 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowUpRight, Github } from 'lucide-react'
+import { ArrowRight, Github } from 'lucide-react'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 import ProjectModal from '../components/ProjectModal'
 import { PROJECTS } from '../data/projects'
 
-function ProjectRow({ project, onOpen, index }) {
+function ProjectCard({ project, onOpen, index }) {
   const reduceMotion = useReducedMotion()
 
   return (
     <motion.article
-      initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.5, delay: index * 0.05 }}
-      className="group relative grid gap-6 border-t border-paper-line py-10 lg:grid-cols-[84px_1fr_auto] lg:gap-12 dark:border-surface-line"
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.5, delay: (index % 3) * 0.07 }}
+      className="group/card relative flex h-full flex-col rounded-2xl border border-paper-line bg-paper-panel p-6 shadow-panel transition-all duration-300 hover:-translate-y-1 hover:border-mint-dim/50 hover:shadow-lift dark:border-surface-line dark:bg-surface-panel dark:hover:border-mint/40"
     >
-      <span
-        aria-hidden
-        className="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-gradient-to-r from-mint-dim via-mint to-violet transition-transform duration-500 group-hover:scale-x-100 dark:from-mint dark:via-mint dark:to-violet"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute -right-20 top-1/2 h-40 w-40 -translate-y-1/2 rounded-full bg-mint/[0.07] opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100 dark:bg-mint/[0.06]"
-      />
-
-      <span className="font-display text-3xl font-bold tracking-tight text-mint-dim/25 transition-colors duration-300 group-hover:text-mint-dim sm:text-4xl dark:text-mint/20 dark:group-hover:text-mint">
-        {project.index}
-      </span>
-
-      <div className="relative">
-        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-          <h3 className="font-display text-2xl font-bold tracking-tight text-carbon transition-transform duration-300 group-hover:translate-x-1 dark:text-ink">
-            {project.title}
-          </h3>
-          <span className="corner-label">{project.year}</span>
-        </div>
-
-        {project.meta && (
-          <p className="mt-1.5 font-mono text-xs text-mint-dim dark:text-mint">
-            {project.meta}
-          </p>
-        )}
-
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-carbon-muted dark:text-ink-muted">
-          {project.description}
-        </p>
-
-        <div className="mt-5 flex flex-wrap gap-2">
-          {project.stack.map((tech) => (
-            <span key={tech} className="pill">
-              {tech}
-            </span>
-          ))}
-        </div>
+      <div className="flex items-center justify-between">
+        <span className="font-mono text-xs font-semibold tracking-wider text-carbon-muted/70 transition-colors duration-300 group-hover/card:text-mint-dim dark:text-ink-faint dark:group-hover/card:text-mint">
+          {project.index}
+        </span>
+        <span className="corner-label">{project.year}</span>
       </div>
 
-      <div className="relative flex flex-wrap items-start gap-x-6 gap-y-3 lg:flex-col lg:items-end">
+      <h3 className="mt-4 font-display text-xl font-bold tracking-tight text-carbon/90 transition-colors duration-300 group-hover/card:text-carbon dark:text-ink/90 dark:group-hover/card:text-ink">
+        {project.title}
+      </h3>
+
+      <p className="mt-2.5 flex-1 text-sm leading-relaxed text-carbon-muted dark:text-ink-muted">
+        {project.description}
+      </p>
+
+      <div className="mt-5 flex flex-wrap gap-1.5">
+        {project.stack.map((tech) => (
+          <span key={tech} className="pill">
+            {tech}
+          </span>
+        ))}
+      </div>
+
+      <div className="mt-6 flex items-center gap-5 border-t border-paper-line pt-4 dark:border-surface-line">
         <button
-          onClick={onOpen}
-          className="btn-ghost group/btn flex items-center gap-1.5"
+          onClick={() => (project.demo ? window.open(project.demo, '_blank', 'noreferrer') : onOpen())}
+          className="btn-ghost group/btn !gap-1.5 p-0 text-sm"
         >
-          Case Study
-          <ArrowUpRight
+          View Project
+          <ArrowRight
             size={14}
-            className="opacity-0 transition-all duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:opacity-100"
+            className="transition-transform duration-200 group-hover/card:translate-x-1"
           />
         </button>
         {project.repoName && (
@@ -73,7 +56,7 @@ function ProjectRow({ project, onOpen, index }) {
             href={project.github}
             target="_blank"
             rel="noreferrer"
-            className="btn-ghost flex items-center gap-1.5"
+            className="btn-ghost !gap-1.5 p-0 text-sm"
           >
             <Github size={14} />
             GitHub
@@ -103,9 +86,9 @@ export default function Projects() {
           />
         </Reveal>
 
-        <div className="border-b border-paper-line dark:border-surface-line">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {PROJECTS.map((project, i) => (
-            <ProjectRow
+            <ProjectCard
               key={project.id}
               project={project}
               index={i}

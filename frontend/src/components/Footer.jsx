@@ -13,13 +13,14 @@ export default function Footer() {
       <div className="container-x flex flex-col items-center justify-between gap-8 sm:flex-row sm:items-start">
         <div className="text-center sm:text-left">
           <p className="font-display text-lg font-bold tracking-tight text-carbon dark:text-ink">
-            Deep Patel
+            deep<span className="text-mint-dim dark:text-mint">.</span>
+            <span className="font-medium text-carbon-muted dark:text-ink-muted">dev</span>
           </p>
           <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.2em] text-ink-faint">
             Software / Full Stack Developer
           </p>
           <p className="mt-4 font-mono text-[11px] text-ink-faint">
-            Built with React · © {new Date().getFullYear()} Deep Patel
+            Built with React · © {new Date().getFullYear()}
           </p>
         </div>
 

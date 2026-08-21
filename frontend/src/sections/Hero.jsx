@@ -11,6 +11,7 @@ import {
   ArrowUpRight,
   Award,
   Brain,
+  Database,
   FileText,
   GraduationCap,
   Layers,
@@ -31,7 +32,8 @@ const FRAGMENTS = [
 ]
 
 const STACK_CHIPS = [
-  { icon: SiReact, label: 'MERN', color: '#61DAFB' },
+  { icon: SiReact, label: 'React', color: '#61DAFB' },
+  { icon: SiNodedotjs, label: 'Node.js', color: '#5FA04E' },
   { icon: SiDjango, label: 'Django', color: '#092E20', darkColor: '#44B78B' },
   { icon: SiSpringboot, label: 'Spring Boot', color: '#6DB33F' },
   { icon: Brain, label: 'Machine Learning', color: '#9CA6FF' }
@@ -40,13 +42,14 @@ const STACK_CHIPS = [
 const FOCUS_ITEMS = [
   { icon: Layers, text: 'Full-stack applications' },
   { icon: Network, text: 'REST APIs' },
+  { icon: Database, text: 'Database-driven systems' },
   { icon: Brain, text: 'Machine Learning integrations' }
 ]
 
-const SNAPSHOT_ROWS = [
-  { icon: GraduationCap, text: 'B.E. CSE — 5th Semester' },
-  { icon: MapPin, text: 'Ahmedabad, Gujarat' },
-  { icon: Award, text: '9.44 Diploma CGPA' }
+const PROFILE_ROWS = [
+  { icon: GraduationCap, label: 'EDUCATION', value: 'B.E. CSE — 5th Semester' },
+  { icon: MapPin, label: 'LOCATION', value: 'Ahmedabad, Gujarat' },
+  { icon: Award, label: 'ACADEMIC HIGHLIGHT', value: '9.44 Diploma CGPA' }
 ]
 
 function DeveloperCard() {
@@ -76,14 +79,7 @@ function DeveloperCard() {
           <span className="font-mono text-[10px] text-ink-faint">2026</span>
         </div>
 
-        <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-carbon sm:text-3xl dark:text-ink">
-          Deep Patel
-        </h3>
-        <p className="mt-1 font-mono text-sm font-medium text-mint-dim dark:text-mint">
-          SOFTWARE ENGINEER
-        </p>
-
-        <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-mint-dim/30 bg-mint-soft px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-carbon dark:border-mint/25 dark:bg-mint/[0.07] dark:text-ink">
+        <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-mint-dim/30 bg-mint-soft px-3 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-carbon dark:border-mint/25 dark:bg-mint/[0.07] dark:text-ink">
           <span className="relative flex h-1.5 w-1.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-mint opacity-60" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-mint" />
@@ -120,11 +116,21 @@ function DeveloperCard() {
         </div>
 
         <div className="mt-6 border-t border-paper-line pt-6 dark:border-surface-line">
-          <ul className="space-y-2.5">
-            {SNAPSHOT_ROWS.map((row) => (
-              <li key={row.text} className="flex items-center gap-2.5 text-sm text-carbon-muted dark:text-ink-muted">
-                <row.icon size={14} className="shrink-0 text-ink-faint" />
-                {row.text}
+          <p className="corner-label">PROFILE</p>
+          <ul className="mt-3.5 space-y-3.5">
+            {PROFILE_ROWS.map((row) => (
+              <li key={row.label} className="flex items-center gap-3">
+                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-md border border-paper-line bg-paper-panel text-ink-faint dark:border-surface-line dark:bg-surface-panel2 dark:text-ink-faint">
+                  <row.icon size={13} />
+                </span>
+                <span>
+                  <span className="block font-mono text-[9px] uppercase tracking-[0.18em] text-ink-faint">
+                    {row.label}
+                  </span>
+                  <span className="block text-sm font-medium text-carbon dark:text-ink">
+                    {row.value}
+                  </span>
+                </span>
               </li>
             ))}
           </ul>

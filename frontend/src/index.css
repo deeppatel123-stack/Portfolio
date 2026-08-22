@@ -6,10 +6,12 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 6rem;
+    overflow-x: hidden;
   }
 
   body {
     @apply bg-paper font-body text-carbon antialiased transition-colors duration-300;
+    overflow-x: hidden;
   }
 
   .dark body {
@@ -47,33 +49,12 @@
     width: min(92vw, 1500px);
     margin-left: auto;
     margin-right: auto;
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-
-  @media (min-width: 640px) {
-    .container-x {
-      padding-left: 32px;
-      padding-right: 32px;
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .container-x {
-      padding-left: 48px;
-      padding-right: 48px;
-    }
-  }
-
-  @media (min-width: 1440px) {
-    .container-x {
-      padding-left: 64px;
-      padding-right: 64px;
-    }
+    padding-left: clamp(16px, 3.4vw, 64px);
+    padding-right: clamp(16px, 3.4vw, 64px);
   }
 
   .section-pad {
-    @apply py-16 sm:py-20 lg:py-24;
+    padding-block: clamp(4rem, 9vw, 6rem);
   }
 
   .kicker {

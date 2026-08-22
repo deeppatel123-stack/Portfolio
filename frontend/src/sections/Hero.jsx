@@ -79,7 +79,7 @@ function CodeWorkspace() {
               aria-hidden
               className="absolute bottom-5 left-0 top-5 w-px bg-gradient-to-b from-mint/50 via-violet/30 to-transparent"
             />
-            <div className="font-mono text-[12.5px] leading-[1.9] sm:text-[13px]">
+            <div className="overflow-x-auto font-mono text-[12.5px] leading-[1.9] sm:text-[13px]">
               {CODE_LINES.map((line, li) => (
                 <motion.p key={line.n} {...softFade(0.35 + li * 0.14)} className="flex whitespace-pre">
                   <span className="w-7 shrink-0 select-none pr-3 text-right text-[10px] leading-[2.35] text-ink-faint/70">
@@ -196,7 +196,7 @@ export default function Hero() {
 
           <motion.h1
             {...fade(0.08)}
-            className="mt-6 font-display text-5xl font-bold leading-[0.98] tracking-tight text-carbon sm:text-6xl xl:text-7xl dark:text-ink"
+            className="mt-6 font-display text-[clamp(2.6rem,6.5vw,4.5rem)] font-bold leading-[0.98] tracking-tight text-carbon dark:text-ink"
           >
             Deep Patel
           </motion.h1>

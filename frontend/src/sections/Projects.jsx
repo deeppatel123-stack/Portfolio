@@ -40,7 +40,7 @@ function ProjectCard({ project, onOpen, index }) {
         ))}
       </div>
 
-      <div className="mt-6 flex items-center gap-5 border-t border-paper-line pt-4 dark:border-surface-line">
+      <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-paper-line pt-4 dark:border-surface-line">
         <button
           onClick={() => (project.demo ? window.open(project.demo, '_blank', 'noreferrer') : onOpen())}
           className="btn-ghost group/btn !gap-1.5 p-0 text-sm"

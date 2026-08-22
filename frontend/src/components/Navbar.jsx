@@ -98,14 +98,14 @@ export default function Navbar({ theme, onToggleTheme }) {
             <button
               onClick={onToggleTheme}
               aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-              className="rounded-lg border border-paper-line p-2 text-carbon-muted transition-colors hover:border-mint-dim hover:text-mint-dim dark:border-surface-line dark:text-ink-muted dark:hover:border-mint dark:hover:text-mint"
+              className="rounded-lg border border-paper-line p-2.5 text-carbon-muted transition-colors hover:border-mint-dim hover:text-mint-dim dark:border-surface-line dark:text-ink-muted dark:hover:border-mint dark:hover:text-mint"
             >
               {theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
             </button>
             <button
               onClick={() => setOpen(true)}
               aria-label="Open menu"
-              className="rounded-lg border border-paper-line p-2 text-carbon-muted transition-colors hover:border-mint-dim hover:text-mint-dim md:hidden dark:border-surface-line dark:text-ink-muted dark:hover:border-mint dark:hover:text-mint"
+              className="rounded-lg border border-paper-line p-2.5 text-carbon-muted transition-colors hover:border-mint-dim hover:text-mint-dim md:hidden dark:border-surface-line dark:text-ink-muted dark:hover:border-mint dark:hover:text-mint"
             >
               <Menu size={16} />
             </button>

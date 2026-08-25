@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { ArrowRight, Github } from 'lucide-react'
+import { ArrowRight, Github, Loader2, AlertCircle } from 'lucide-react'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 import ProjectModal from '../components/ProjectModal'
-import { PROJECTS } from '../data/projects'
+import { api } from '../lib/api'
+import { PROJECTS as FALLBACK_PROJECTS } from '../data/projects'
 
 function ProjectCard({ project, onOpen, index }) {
   const reduceMotion = useReducedMotion()
@@ -67,8 +68,69 @@ function ProjectCard({ project, onOpen, index }) {
   )
 }
 
+function LoadingSkeleton() {
+  return (
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {[1, 2, 3].map((i) => (
+        <div
+          key={i}
+          className="h-[320px] animate-pulse rounded-2xl border border-paper-line bg-paper-panel dark:border-surface-line dark:bg-surface-panel"
+        />
+      ))}
+    </div>
+  )
+}
+
+function ErrorState({ message, onRetry }) {
+  return (
+    <div className="flex flex-col items-center justify-center py-16 text-center">
+      <AlertCircle size={36} className="text-ink-faint" />
+      <p className="mt-4 text-sm text-carbon-muted dark:text-ink-muted">{message}</p>
+      <button onClick={onRetry} className="btn-outline mt-4">
+        Try again
+      </button>
+    </div>
+  )
+}
+
+function mapApiProject(p) {
+  const GITHUB = 'https://github.com/deeppatel123-stack'
+  return {
+    id: p.name.toLowerCase().replace(/\s+/g, '-'),
+    index: String(p.number).padStart(2, '0'),
+    title: p.name,
+    description: p.description,
+    stack: p.technologies,
+    year: p.year,
+    repoName: p.githubUrl ? p.githubUrl.split('/').pop() : null,
+    github: p.githubUrl || GITHUB,
+    demo: p.liveUrl || null
+  }
+}
+
 export default function Projects() {
   const [activeProject, setActiveProject] = useState(null)
+  const [projects, setProjects] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
+  const fetchProjects = async () => {
+    setLoading(true)
+    setError(null)
+    try {
+      const data = await api.getProjects()
+      setProjects(data.map(mapApiProject))
+    } catch (err) {
+      setProjects(FALLBACK_PROJECTS)
+      setError(null)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    fetchProjects()
+  }, [])
 
   return (
     <section id="projects" className="section-pad">
@@ -86,16 +148,22 @@ export default function Projects() {
           />
         </Reveal>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {PROJECTS.map((project, i) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={i}
-              onOpen={() => setActiveProject(project)}
-            />
-          ))}
-        </div>
+        {loading ? (
+          <LoadingSkeleton />
+        ) : error ? (
+          <ErrorState message={error} onRetry={fetchProjects} />
+        ) : (
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {projects.map((project, i) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={i}
+                onOpen={() => setActiveProject(project)}
+              />
+            ))}
+          </div>
+        )}
       </div>
 
       <AnimatePresence>

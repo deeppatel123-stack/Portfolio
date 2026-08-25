@@ -1,8 +1,9 @@
 import { useState } from 'react'
-import { CheckCircle2, Github, Linkedin, Mail, MapPin, Phone, Send } from 'lucide-react'
+import { CheckCircle2, Github, Linkedin, Loader2, Mail, MapPin, Phone, Send } from 'lucide-react'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 import { SITE } from '../data/site'
+import { api } from '../lib/api'
 
 const CHANNELS = [
   { icon: Mail, label: 'Email', value: SITE.email, href: `mailto:${SITE.email}` },
@@ -15,13 +16,14 @@ const CHANNELS = [
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [sent, setSent] = useState(false)
+  const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
 
   const handleChange = (e) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }))
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     setError('')
 
@@ -34,10 +36,15 @@ export default function Contact() {
       return
     }
 
-    const subject = encodeURIComponent(`Portfolio message from ${form.name}`)
-    const body = encodeURIComponent(`${form.message}\n\n— ${form.name} (${form.email})`)
-    window.location.href = `mailto:${SITE.email}?subject=${subject}&body=${body}`
-    setSent(true)
+    setSending(true)
+    try {
+      await api.submitContact(form)
+      setSent(true)
+    } catch (err) {
+      setError(err.message || 'Failed to send message. Please try again.')
+    } finally {
+      setSending(false)
+    }
   }
 
   const inputClass =
@@ -101,11 +108,11 @@ export default function Contact() {
                 <div className="flex h-full flex-col items-center justify-center py-12 text-center">
                   <CheckCircle2 size={42} className="text-mint-dim dark:text-mint" />
                   <h3 className="mt-4 font-display text-xl font-bold text-carbon dark:text-ink">
-                    Message ready to send!
+                    Message sent!
                   </h3>
                   <p className="mt-2 max-w-sm text-sm leading-relaxed text-carbon-muted dark:text-ink-muted">
-                    Your email app should have opened with the message drafted to {SITE.email}.
-                    Thanks, {form.name || 'friend'} — I'll get back to you soon.
+                    Thanks, {form.name || 'friend'}! Your message has been received.
+                    I'll get back to you soon.
                   </p>
                   <button
                     onClick={() => {
@@ -169,20 +176,30 @@ export default function Contact() {
                   {error && (
                     <p
                       role="alert"
-                      className="rounded-lg border border-paper-line bg-paper-panel px-4 py-2.5 text-sm text-carbon-muted dark:border-surface-line dark:bg-surface-panel dark:text-ink-muted"
+                      className="rounded-lg border border-red-300 bg-red-50 px-4 py-2.5 text-sm text-red-700 dark:border-red-800 dark:bg-red-900/20 dark:text-red-400"
                     >
                       {error}
                     </p>
                   )}
 
                   <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                    <button type="submit" className="btn-primary">
-                      <Send size={15} />
-                      Send Message
+                    <button
+                      type="submit"
+                      disabled={sending}
+                      className="btn-primary disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {sending ? (
+                        <>
+                          <Loader2 size={15} className="animate-spin" />
+                          Sending…
+                        </>
+                      ) : (
+                        <>
+                          <Send size={15} />
+                          Send Message
+                        </>
+                      )}
                     </button>
-                    <p className="font-mono text-[11px] text-ink-faint">
-                      Opens your email app with the message pre-filled — no backend needed.
-                    </p>
                   </div>
                 </form>
               )}

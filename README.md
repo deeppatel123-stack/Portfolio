@@ -1,44 +1,151 @@
 # Deep Patel — Portfolio
 
-A premium, editorial-style developer portfolio built with **React + Vite + Tailwind CSS + Framer Motion**.
+Full-stack developer portfolio with a **Node.js/Express REST API** backend connected to **MongoDB Atlas** and a **React + Vite + Tailwind CSS + Framer Motion** frontend.
 
-## Features
+## Project Structure
 
-- Editorial identity-card hero with status badge and opening-statement copy
-- About: concise professional story + "Career Snapshot" metrics + education timeline
-- **Selected Builds** — featured SkillSync AI showcase with abstract product mockup + editorial project rows, each with a full case study modal (Problem / Solution / Architecture / Features / What I Built / GitHub)
-- Typographic technology stack — a horizontal technology wall, no cards or percentages
-- Experience timeline and large typographic achievement milestones (Top 75 / Top 100 / 36 Hours)
-- **Live GitHub Developer Timeline** — one unified analytics panel computed from the GitHub API: year timeline (real activity years), contributions, current/longest streak, peak day, top month and first activity. No hardcoded numbers.
-- One-page ATS-friendly resume (`/resume.html`) — print-to-PDF via browser
-- Light/dark theme (persisted), subtle motion with `prefers-reduced-motion` support
-- Responsive, keyboard-accessible, SEO + Open Graph + JSON-LD structured data
+```
+├── frontend/          React + Vite + Tailwind CSS
+├── backend/           Express + Mongoose REST API
+├── .gitignore
+└── README.md
+```
 
-## Getting started
+## Frontend
+
+Built with React 18, Vite, Tailwind CSS and Framer Motion.
+
+### Frontend setup
 
 ```bash
 cd frontend
 npm install
-npm run dev
+npm run dev        # http://localhost:5173
 ```
 
-## Deploy to GitHub Pages
+### Frontend environment variables
+
+Create `frontend/.env` (optional — defaults to localhost):
+
+```
+VITE_API_URL=http://localhost:5000/api
+```
+
+See `frontend/.env.example`.
+
+### Deploy to GitHub Pages
 
 ```bash
 cd frontend
-npm run deploy   # builds and publishes to the gh-pages branch
+npm run deploy   # builds and publishes to gh-pages branch
 ```
 
-## Project structure
+## Backend
+
+REST API built with Node.js, Express and Mongoose, connected to MongoDB Atlas.
+
+### Backend setup
+
+```bash
+cd backend
+npm install
+cp .env.example .env   # add your MongoDB Atlas URI
+npm run dev            # http://localhost:5000
+```
+
+### Backend environment variables
+
+Create `backend/.env`:
 
 ```
-frontend/src/
- ├── components/   # Navbar, Footer, ProjectModal, Reveal, SectionHeading
- ├── sections/     # Hero, About, Projects, Stack, Experience, Achievements, GitHub, Resume, Contact
- ├── data/         # site, projects, skills, experience, education, achievements
- ├── hooks/        # useTheme, useActiveSection, useCountUp
- └── App.jsx
+PORT=5000
+MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/portfolio?retryWrites=true&w=majority
+CLIENT_URL=http://localhost:5173
 ```
 
-All personal details (name, email, phone, GitHub/LinkedIn, resume link) live in
-`frontend/src/data/site.js`. Project content lives in `frontend/src/data/projects.js`.
+See `backend/.env.example`.
+
+**Never commit `.env` — credentials are kept out of source control.**
+
+### API endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/health` | Health check |
+| GET | `/api/projects` | List all projects (sorted by number) |
+| GET | `/api/projects/:number` | Get a single project by number |
+| POST | `/api/contact` | Submit a contact message |
+
+#### POST /api/contact
+
+```json
+{ "name": "Your Name", "email": "you@example.com", "message": "Hello!" }
+```
+
+Response (201):
+
+```json
+{ "success": true, "message": "Message submitted successfully." }
+```
+
+Validation errors return 400 with `success: false`.
+
+### Backend structure
+
+```
+backend/
+├── config/db.js              MongoDB connection (Mongoose)
+├── controllers/
+│   ├── contactController.js  Contact form submission logic
+│   └── projectController.js  Project listing logic
+├── models/
+│   ├── Contact.js            Contact schema (name, email, message)
+│   └── Project.js            Project schema (name, description, technologies, etc.)
+├── routes/
+│   ├── contactRoutes.js      POST /api/contact
+│   └── projectRoutes.js      GET /api/projects, GET /api/projects/:number
+├── middleware/
+│   └── errorHandler.js       Centralized error handling
+├── data/projects.js          Seed data (7 projects)
+├── server.js                 Express app entry point
+├── .env.example
+└── package.json
+```
+
+### How it works
+
+- On first start, the server seeds 7 portfolio projects into MongoDB (if the collection is empty)
+- Contact submissions are stored in the `contacts` collection with timestamps
+- Projects are served from MongoDB in sorted order
+- CORS is configured via `CLIENT_URL`
+
+## Local development
+
+Run both in separate terminals:
+
+```bash
+# Terminal 1 — Backend
+cd backend
+npm run dev
+
+# Terminal 2 — Frontend
+cd frontend
+npm run dev
+```
+
+Frontend defaults to `http://localhost:5173`, backend to `http://localhost:5000`.
+
+## Frontend sections
+
+- Editorial identity-card hero with status badge and code workspace panel
+- About: professional story + career metrics + education
+- Selected Builds — project cards fetched from the backend API
+- Skills — filterable technology grid with brand icons
+- Experience timeline
+- Achievement milestones
+- Live GitHub Developer Timeline (GitHub API)
+- ATS resume (`/resume.html`)
+- Contact form — messages stored in MongoDB
+- Light/dark theme, responsive, keyboard-accessible, SEO + JSON-LD
+
+All personal details live in `frontend/src/data/site.js`.

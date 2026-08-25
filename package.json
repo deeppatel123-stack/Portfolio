@@ -1,0 +1,7 @@
+{
+  "name": "deep-patel-portfolio-root",
+  "private": true,
+  "scripts": {
+    "start": "cd backend && node server.js"
+  }
+}

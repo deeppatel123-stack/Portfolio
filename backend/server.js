@@ -16,7 +16,7 @@ app.use(cors({
   origin: process.env.CLIENT_URL || 'http://localhost:5173',
   credentials: true
 }))
-app.use(express.json())
+app.use(express.json({ limit: '10kb' }))
 
 // Routes
 app.get('/api/health', (_req, res) => {
@@ -25,6 +25,11 @@ app.get('/api/health', (_req, res) => {
 
 app.use('/api/contact', contactRoutes)
 app.use('/api/projects', projectRoutes)
+
+// 404 handler
+app.use((_req, res) => {
+  res.status(404).json({ success: false, message: 'Route not found.' })
+})
 
 // Error handler (must be last)
 app.use(errorHandler)
@@ -46,7 +51,7 @@ const seedProjects = async () => {
 const start = async () => {
   await connectDB()
   await seedProjects()
-  app.listen(PORT, () => {
+  app.listen(PORT, '0.0.0.0', () => {
     console.log(`Server running on port ${PORT}`)
   })
 }

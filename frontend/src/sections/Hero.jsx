@@ -53,7 +53,7 @@ function CodeWorkspace() {
       initial={reduceMotion ? false : { opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-      className="group/ws mx-auto w-full max-w-[420px]"
+      className="group/ws mx-auto w-full max-w-[480px]"
       role="img"
       aria-label="Developer workspace showing a small JavaScript snippet"
     >
@@ -64,7 +64,7 @@ function CodeWorkspace() {
             className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-mint/30 to-transparent"
           />
 
-          <div className="flex items-center gap-1.5 border-b border-surface-line/80 px-4 py-3">
+          <div className="flex items-center gap-1.5 border-b border-surface-line/80 px-5 py-3.5">
             <span className="h-2 w-2 rounded-full bg-surface-line2" />
             <span className="h-2 w-2 rounded-full bg-surface-line2" />
             <span className="h-2 w-2 rounded-full bg-mint-dim" />
@@ -74,7 +74,7 @@ function CodeWorkspace() {
             </span>
           </div>
 
-          <div className="relative px-4 py-5 sm:px-5">
+          <div className="relative px-5 py-6 sm:px-6">
             <span
               aria-hidden
               className="absolute bottom-5 left-0 top-5 w-px bg-gradient-to-b from-mint/50 via-violet/30 to-transparent"
@@ -188,7 +188,7 @@ export default function Hero() {
         </motion.span>
       ))}
 
-      <div className="container-x relative grid items-center gap-12 lg:grid-cols-[1.55fr_1fr] lg:gap-14">
+      <div className="container-x relative grid items-center gap-12 lg:grid-cols-[1.45fr_1fr] lg:gap-14">
         <div>
           <motion.p {...fade(0)} className="kicker">
             <span className="text-mint-dim dark:text-mint">01</span> · SOFTWARE ENGINEER
@@ -214,8 +214,7 @@ export default function Hero() {
             className="mt-3 font-mono text-sm tracking-wide text-ink-faint"
           >
             <span className="text-mint-dim dark:text-mint">MERN</span> ·{' '}
-            <span className="text-mint-dim dark:text-mint">Django</span> ·{' '}
-            <span className="text-mint-dim dark:text-mint">Spring Boot</span> · Machine Learning
+            <span className="text-mint-dim dark:text-mint">Django</span> · Machine Learning
           </motion.p>
 
           <motion.div {...fade(0.25)} className="mt-6">

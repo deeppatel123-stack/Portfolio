@@ -29,7 +29,8 @@ export const STACK_GROUPS = [
       { name: 'Node.js', icon: 'SiNodedotjs', color: '#5FA04E', desc: 'JavaScript runtime for backend services' },
       { name: 'Express.js', icon: 'SiExpress', color: '#000000', darkColor: '#FFFFFF', desc: 'Minimal Node.js web framework' },
       { name: 'Django', icon: 'SiDjango', color: '#092E20', darkColor: '#44B78B', desc: 'Python web framework for backend systems' },
-      { name: 'Spring Boot', icon: 'SiSpringboot', color: '#6DB33F', desc: 'Java framework for REST APIs and backend services' }
+      { name: 'Spring Boot', icon: 'SiSpringboot', color: '#6DB33F', desc: 'Java framework for REST APIs and backend services' },
+      { name: 'FastAPI', icon: 'SiFastapi', color: '#009688', desc: 'High-performance Python web framework for APIs' }
     ]
   },
   {
@@ -49,15 +50,15 @@ export const STACK_GROUPS = [
       { name: 'NumPy', icon: 'SiNumpy', color: '#013243', darkColor: '#4DABCF', desc: 'Numerical computing for Python' },
       { name: 'Pandas', icon: 'SiPandas', color: '#150458', darkColor: '#9A87F5', desc: 'Data analysis and manipulation' },
       { name: 'Matplotlib', icon: 'lucide:LineChart', color: '#11557C', darkColor: '#5B9BD5', desc: 'Plotting and visualization for Python' },
-      { name: 'Scikit-learn', icon: 'SiScikitlearn', color: '#F7931E', desc: 'Machine learning in Python' }
+      { name: 'Scikit-learn', icon: 'SiScikitlearn', color: '#F7931E', desc: 'Machine learning in Python' },
+      { name: 'BeautifulSoup', icon: 'lucide:Soup', color: '#6E7580', desc: 'Python library for web scraping' },
+      { name: 'Requests', icon: 'lucide:Webhook', color: '#6E7580', desc: 'Python HTTP library' }
     ]
   },
   {
     id: 'tools',
     label: 'Tools & Libraries',
     items: [
-      { name: 'BeautifulSoup', icon: 'lucide:Soup', color: '#6E7580', desc: 'Python library for web scraping' },
-      { name: 'Requests', icon: 'lucide:Webhook', color: '#6E7580', desc: 'Python HTTP library' },
       { name: 'Git', icon: 'SiGit', color: '#F05032', desc: 'Version control for source code' },
       { name: 'GitHub', icon: 'SiGithub', color: '#181717', darkColor: '#E6EDF3', desc: 'Code hosting and collaboration' },
       { name: 'Postman', icon: 'SiPostman', color: '#FF6C37', desc: 'API testing and development' },

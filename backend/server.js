@@ -35,7 +35,7 @@ const seedProjects = async () => {
     const count = await Project.countDocuments()
     if (count === 0) {
       await Project.insertMany(projectsSeedData)
-      console.log('Seeded 7 projects into MongoDB')
+      console.log('Seeded 7 projects into portfolio.projects')
     }
   } catch (err) {
     console.error('Seed error:', err.message)

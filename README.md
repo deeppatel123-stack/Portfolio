@@ -1,4 +1,4 @@
-# Deep Patel — Portfolio
+# Developer Portfolio
 
 Full-stack developer portfolio with **React + Vite** frontend on Vercel and **Node.js + Express + MongoDB Atlas** backend on Render.
 
@@ -10,9 +10,7 @@ React + Vite               Express.js                   portfolio DB
     │                           │                            │
     └──── VITE_API_URL ────────>│──── MONGODB_URI ──────────>│
                                 │                            │
-                                └──── Resend ───────────────>│ Email
-                                                             │
-                                                    pateldeep2037@gmail.com
+                                └──── Resend ───────────────>│ Email (MAIL_TO)
 ```
 
 ## Project structure
@@ -65,7 +63,7 @@ npm run dev                   # http://localhost:5173
 | `CLIENT_URL` | Allowed frontend origin (CORS) | `http://localhost:5173` |
 | `RESEND_API_KEY` | Resend API key for email | `re_xxxxxxxx` |
 | `MAIL_FROM` | Sender email (must be verified in Resend) | `onboarding@resend.dev` |
-| `MAIL_TO` | Where contact form emails are sent | `pateldeep2037@gmail.com` |
+| `MAIL_TO` | Where contact form emails are sent | `you@example.com` |
 | `NODE_ENV` | `development` or `production` | `production` |
 
 See `backend/.env.example`.
@@ -111,7 +109,7 @@ Validates input, saves to `portfolio.contacts`, sends notification email via Res
    - `CLIENT_URL` — your Vercel frontend URL (set after frontend deploy)
    - `RESEND_API_KEY` — your Resend API key
    - `MAIL_FROM` — your verified sender email
-   - `MAIL_TO` — `pateldeep2037@gmail.com`
+   - `MAIL_TO` — your email address
    - `NODE_ENV` — `production`
 6. Deploy → copy the Render URL (e.g. `https://deep-portfolio-api.onrender.com`)
 
@@ -151,12 +149,12 @@ GET  /api/projects        → {"success":true,"count":7,"data":[...]}
 POST /api/contact         → {"success":true,"message":"Message sent successfully."}
 ```
 
-Email should arrive at `pateldeep2037@gmail.com` with the visitor's message and Reply-To set to their email.
+Email should arrive at the `MAIL_TO` address with the visitor's message and Reply-To set to their email.
 
 ## What's included
 
 - Editorial hero with code workspace panel
-- About with career metrics and education
+- About section with metrics and education
 - 7 project cards (fetched from MongoDB API)
 - Filterable skills grid (31 technologies with brand icons)
 - Experience timeline
